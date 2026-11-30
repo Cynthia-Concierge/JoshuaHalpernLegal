@@ -266,8 +266,8 @@ const Index = () => {
             </div>
 
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.15] tracking-[-0.02em]">
-              <span className="block">Big-Firm Corporate Counsel.</span>
-              <span className="block mt-2 text-blue-400">Embedded In Your Business.</span>
+              <span className="block">Your Company's General Counsel.</span>
+              <span className="block mt-2 text-blue-400">Without the $250K Salary.</span>
             </h1>
 
             <p className="fade-in-up text-lg md:text-2xl text-slate-300 leading-relaxed max-w-2xl mx-auto font-medium" style={{ animationDelay: "0.15s" }}>

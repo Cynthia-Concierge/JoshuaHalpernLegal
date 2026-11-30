@@ -281,8 +281,18 @@ const Index = () => {
               {" "}Contracts, deals, and everyday legal questions, without hourly billing.
             </p>
 
-            {/* Trust Bar */}
-            <div className="flex flex-col items-stretch sm:items-center sm:flex-row sm:flex-wrap sm:justify-center gap-2.5">
+            {/* Trust Bar (mobile): one compact line of small checkmarks */}
+            <div className="sm:hidden flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[13px] font-semibold text-slate-200">
+              {["Big-Firm Experience", "No Hourly Billing", "Month-to-Month"].map((item, i) => (
+                <span key={i} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" />
+                  {item}
+                </span>
+              ))}
+            </div>
+
+            {/* Trust Bar (tablet/desktop): full pills */}
+            <div className="hidden sm:flex sm:items-center sm:flex-row sm:flex-wrap sm:justify-center gap-2.5">
               {[
                 "Big-Firm M&A and Corporate Experience",
                 "No Hourly Billing, No Surprise Invoices",

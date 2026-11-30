@@ -320,7 +320,8 @@ const Index = () => {
                   playsInline
                   preload="metadata"
                 >
-                  <source src="/videos/lawyer-on-call.mp4" type="video/mp4" />
+                  {/* "#t=0.1" makes iPhone Safari load and show the first frame instead of a black box */}
+                  <source src="/videos/lawyer-on-call.mp4#t=0.1" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -759,8 +760,9 @@ const Index = () => {
             className="w-full aspect-video object-cover"
             controls
             playsInline
+            preload="metadata"
           >
-            <source src="/videos/lawyer-on-call.mp4" type="video/mp4" />
+            <source src="/videos/lawyer-on-call.mp4#t=0.1" type="video/mp4" />
           </video>
         </div>
       )}

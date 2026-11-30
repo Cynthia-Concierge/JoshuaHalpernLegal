@@ -183,11 +183,11 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
           {/* Header */}
           <div className="mb-5 sm:mb-8">
             <h3 className="text-[20px] sm:text-[22px] leading-tight font-bold text-slate-900 tracking-tight mb-2">
-              Put a General Counsel<br />
-              <span className="text-blue-600">Inside Your Business.</span>
+              Get Your Company's<br />
+              <span className="text-blue-600">General Counsel.</span>
             </h3>
-            <p className="text-slate-400 text-[12px] tracking-wide uppercase font-medium mt-1">
-              Takes under a minute
+            <p className="text-slate-500 text-[13px] leading-snug font-medium mt-1.5">
+              Free 15-minute call. Leave with a recommended plan and a fixed monthly price.
             </p>
           </div>
 

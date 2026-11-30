@@ -10,14 +10,10 @@ declare global {
 }
 
 const BookingThankYou: React.FC = () => {
-  useEffect(() => {
-    if (window.fbq) {
-      window.fbq("track", "Schedule", {
-        content_name: "Legal Cost Audit Call",
-        content_category: "legal_services",
-      });
-    }
-  }, []);
+  // The Meta "Schedule" event is sent server-side by the CRM's Calendly webhook
+  // (crm.getlegalhalp.com, with match keys and event_id "schedule-<id>"). This
+  // browser event had no matching event_id, so it double-counted bookings.
+  useEffect(() => {}, []);
 
   return (
     <div className="min-h-screen bg-white">

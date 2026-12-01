@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { isValidPhoneNumber } from 'libphonenumber-js';
 import { X, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
 import { PhoneInput } from './ui/phone-input';
+import { trackEvent } from '@/lib/posthog';
 import { FORM_SUBMIT_URL } from '@/config';
 
 interface ContactModalProps {
@@ -76,7 +77,9 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
   const [pendingSubmission, setPendingSubmission] = useState<PendingSubmission | null>(null);
 
   useEffect(() => {
-    if (!isOpen) {
+    if (isOpen) {
+      trackEvent("modal_opened", { modal: "lawyer_on_call" });
+    } else {
       setShowConfirmation(false);
       setPendingSubmission(null);
     }
@@ -102,21 +105,25 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
     const additionalInfo = (form.elements.namedItem("additionalInfo") as HTMLTextAreaElement).value.trim();
 
     if (!isValidEmail(email)) {
+      trackEvent("form_validation_error", { modal: "lawyer_on_call", field: "email" });
       setEmailError("Please enter a valid email address.");
       return;
     }
 
     // A real, complete number is required: follow-up texts cannot reach a mistyped one.
     if (!phone || !(isValidPhoneNumber(phone, 'US') || isValidPhoneNumber(phone.replace(/^\+/, ''), 'US'))) {
+      trackEvent("form_validation_error", { modal: "lawyer_on_call", field: "phone" });
       setPhoneError("Please enter a valid phone number, including area code.");
       return;
     }
 
     if (!revenue) {
+      trackEvent("form_validation_error", { modal: "lawyer_on_call", field: "revenue" });
       setRevenueError("Please choose your company's annual revenue.");
       return;
     }
 
+    trackEvent("form_step1_submitted", { modal: "lawyer_on_call", revenue, state });
     setPendingSubmission({
       name,
       email,
@@ -130,23 +137,39 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
 
   const handleConfirmSubmit = () => {
     if (pendingSubmission) {
+      trackEvent("form_step2_confirmed", {
+        modal: "lawyer_on_call",
+        business_type: pendingSubmission.businessType,
+        state: pendingSubmission.state,
+      });
       onSubmit(pendingSubmission);
     }
   };
 
   const handleBackToForm = () => {
+    trackEvent("form_step2_back", { modal: "lawyer_on_call" });
     setShowConfirmation(false);
   };
 
   const handleNotForMe = () => {
+    trackEvent("form_step2_dismissed", {
+      modal: "lawyer_on_call",
+      business_type: pendingSubmission?.businessType || "",
+      state: pendingSubmission?.state || "",
+    });
     setShowConfirmation(false);
     setPendingSubmission(null);
     onClose();
   };
 
+  const handleCloseClick = () => {
+    trackEvent("modal_closed", { modal: "lawyer_on_call", step: showConfirmation ? 2 : 1 });
+    onClose();
+  };
+
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
     if (e.target === e.currentTarget) {
-      onClose();
+      handleCloseClick();
     }
   };
 
@@ -170,7 +193,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
       >
         {/* Close button */}
         <button
-          onClick={onClose}
+          onClick={handleCloseClick}
           className="absolute top-3 right-3 sm:top-5 sm:right-5 p-1.5 rounded-full hover:bg-slate-100 transition-colors z-10"
           aria-label="Close modal"
         >

@@ -1,6 +1,7 @@
 import SiteFooter from "@/components/SiteFooter";
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { trackEvent } from "@/lib/posthog";
 import {
   Phone,
   Mail,
@@ -37,6 +38,7 @@ const Contact: React.FC = () => {
           url: CALENDLY_URL,
           parentElement: containerRef.current,
         });
+        trackEvent("calendly_loaded", { page: "/contact" });
       }
     };
     document.head.appendChild(script);
@@ -52,6 +54,7 @@ const Contact: React.FC = () => {
     const handleCalendlyEvent = (e: MessageEvent) => {
       if (e.origin !== 'https://calendly.com') return;
       if (e.data?.event === 'calendly.event_scheduled') {
+        trackEvent("calendly_booked", { page: "/contact" });
         if (window.fbq) {
           window.fbq('track', 'Schedule', {
             content_name: 'Legal Cost Audit Call',

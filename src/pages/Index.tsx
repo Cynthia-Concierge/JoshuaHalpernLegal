@@ -8,6 +8,7 @@ import ContactModal from "@/components/ContactModal";
 import { FORM_SUBMIT_URL } from "@/config";
 import { SITE_FAQS } from "@/data/faqs";
 import { getAttribution } from "@/utils/attribution";
+import { trackEvent } from "@/lib/posthog";
 
 declare global {
   interface Window {
@@ -51,7 +52,10 @@ const Index = () => {
   const miniVideoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
 
-  const openModal = () => setIsModalOpen(true);
+  const openModal = () => {
+    trackEvent("cta_clicked", { page: "/lawyeroncall" });
+    setIsModalOpen(true);
+  };
 
   // Mini player: show when main video is playing and scrolled out of view
   useEffect(() => {
@@ -167,6 +171,22 @@ const Index = () => {
       });
 
       if (response.ok) {
+        let leadId: number | undefined;
+        try {
+          const data = await response.clone().json();
+          if (typeof data?.lead_id === "number") leadId = data.lead_id;
+        } catch {
+          // ignore
+        }
+        trackEvent("form_submit_ok", {
+          page: "/lawyeroncall",
+          business_type: formData.businessType || "",
+          state: formData.state || "",
+          lead_id: leadId,
+          utm_source: attribution.utm_source || "",
+          utm_campaign: attribution.utm_campaign || "",
+          utm_content: attribution.utm_content || "",
+        });
         // Pre-fill the Calendly embed on the thank-you page so they don't retype.
         try {
           sessionStorage.setItem('lh_calendly_prefill', JSON.stringify({
@@ -179,10 +199,12 @@ const Index = () => {
         setIsModalOpen(false);
         navigate('/lawyeroncall/thank-you');
       } else {
+        trackEvent("form_submit_error", { page: "/lawyeroncall", status: response.status });
         console.error('Failed to submit form');
         alert('There was an error submitting your information. Please try again.');
       }
     } catch (error) {
+      trackEvent("form_submit_error", { page: "/lawyeroncall", error: String(error).slice(0, 120) });
       console.error('Error submitting form:', error);
       alert('There was an error submitting your information. Please try again.');
     }
@@ -328,10 +350,11 @@ const Index = () => {
                   className="w-full h-full object-cover"
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="none"
+                  poster="/videos/lawyer-on-call-poster.jpg"
+                  onPlay={() => trackEvent("hero_video_play", { page: "/lawyeroncall", player: "main" })}
                 >
-                  {/* "#t=0.1" makes iPhone Safari load and show the first frame instead of a black box */}
-                  <source src="/videos/lawyer-on-call.mp4#t=0.1" type="video/mp4" />
+                  <source src="/videos/lawyer-on-call.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
               </div>
@@ -770,9 +793,11 @@ const Index = () => {
             className="w-full aspect-video object-cover"
             controls
             playsInline
-            preload="metadata"
+            preload="none"
+            poster="/videos/lawyer-on-call-poster.jpg"
+            onPlay={() => trackEvent("hero_video_play", { page: "/lawyeroncall", player: "mini" })}
           >
-            <source src="/videos/lawyer-on-call.mp4#t=0.1" type="video/mp4" />
+            <source src="/videos/lawyer-on-call.mp4" type="video/mp4" />
           </video>
         </div>
       )}

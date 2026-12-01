@@ -4,6 +4,7 @@ import Footer from "@/components/Footer";
 import RealEstateContactModal from "@/components/RealEstateContactModal";
 import { FORM_SUBMIT_URL } from "@/config";
 import { getAttribution } from "@/utils/attribution";
+import { trackEvent } from "@/lib/posthog";
 
 declare global {
   interface Window {
@@ -34,7 +35,10 @@ const RealEstate = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
 
-  const openModal = () => setIsModalOpen(true);
+  const openModal = () => {
+    trackEvent("cta_clicked", { page: "/realestate" });
+    setIsModalOpen(true);
+  };
 
   // SEO: page-specific meta tags for /realestate
   useEffect(() => {
@@ -303,7 +307,9 @@ const RealEstate = () => {
                   className="w-full h-full object-cover"
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="none"
+                  poster="/videos/lawyer-on-call-poster.jpg"
+                  onPlay={() => trackEvent("hero_video_play", { page: "/realestate", player: "main" })}
                 >
                   <source src="/videos/lawyer-on-call.mp4" type="video/mp4" />
                   Your browser does not support the video tag.

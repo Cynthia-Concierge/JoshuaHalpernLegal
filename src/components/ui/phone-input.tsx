@@ -197,128 +197,97 @@ export function PhoneInput({
     };
   }, []);
 
+  const formatUsDigits = (usDigitsWith1: string): string => {
+    const d = usDigitsWith1.slice(0, 11);
+    if (d.length === 1) return '+1';
+    if (d.length <= 4) return `+1 ${d.slice(1)}`;
+    if (d.length <= 7) return `+1 ${d.slice(1, 4)}-${d.slice(4)}`;
+    return `+1 ${d.slice(1, 4)}-${d.slice(4, 7)}-${d.slice(7, 11)}`;
+  };
+
+  // Normalize any US input (autofilled 10-digit like "2164440199" or "(216) 444-0199",
+  // 11-digit "12164440199", or typed after "+1") to US E.164 instead of misreading
+  // area codes like 216/212/310/440 as Tunisia/Morocco/Netherlands/UK.
+  const normalizePhoneInput = (rawInput: string): { rawPhone: string; formatted: string; country: CountryCode } => {
+    const trimmed = rawInput.trim();
+    const digitsOnly = trimmed.replace(/[^\d]/g, '');
+    if (!digitsOnly) {
+      return { rawPhone: '+1', formatted: '+1', country: 'US' };
+    }
+
+    const hadPlus = trimmed.startsWith('+');
+    const isUsDefault = detectedCountry === 'US' || detectedCountry === 'CA';
+
+    // 1. Starts with 1 (US/CA calling code)
+    if (digitsOnly[0] === '1') {
+      const clamped = digitsOnly.slice(0, 11);
+      return {
+        rawPhone: `+${clamped}`,
+        formatted: formatUsDigits(clamped),
+        country: 'US',
+      };
+    }
+
+    // 2. No leading "+" (autofill, paste, or user cleared +1 and typed local US digits)
+    //    OR a 10-digit NANP number ([2-9]XXXXXXXXX) when user is in US/CA
+    if (!hadPlus || (isUsDefault && digitsOnly.length <= 10 && digitsOnly[0] >= '2')) {
+      const usDigits = `1${digitsOnly.slice(0, 10)}`;
+      return {
+        rawPhone: `+${usDigits}`,
+        formatted: formatUsDigits(usDigits),
+        country: 'US',
+      };
+    }
+
+    // 3. Explicit non-US international number starting with "+"
+    const rawPhone = `+${digitsOnly}`;
+    let country: CountryCode = 'US';
+    try {
+      const parsed = parsePhoneNumber(rawPhone);
+      if (parsed && parsed.country) {
+        country = parsed.country;
+      } else {
+        const match = rawPhone.match(/^\+(\d{1,4})/);
+        if (match) country = getCountryFromCallingCode(match[1]);
+      }
+    } catch {
+      const match = rawPhone.match(/^\+(\d{1,4})/);
+      if (match) country = getCountryFromCallingCode(match[1]);
+    }
+
+    let formatted = rawPhone;
+    try {
+      const formatter = new AsYouType(country);
+      formatted = formatter.input(rawPhone);
+    } catch {
+      formatted = rawPhone;
+    }
+    return { rawPhone, formatted, country };
+  };
+
   // Parse incoming value from parent and format it
   useEffect(() => {
     if (value) {
-      // Extract digits
-      const digitsOnly = value.replace(/[^\d]/g, '');
-
-      if (!digitsOnly) {
-        setDisplayValue('+');
-        return;
-      }
-
-      // Detect country and update flag
-      let country: CountryCode = 'US';
-      try {
-        const phoneNumber = parsePhoneNumber(value);
-        if (phoneNumber && phoneNumber.country) {
-          country = phoneNumber.country;
-          setCurrentFlag(COUNTRY_FLAGS[phoneNumber.country] || '🇺🇸');
-        } else {
-          // Try to detect from calling code
-          const match = value.match(/^\+(\d{1,4})/);
-          if (match) {
-            country = getCountryFromCallingCode(match[1]);
-            setCurrentFlag(COUNTRY_FLAGS[country] || '🇺🇸');
-          }
-        }
-      } catch {
-        // Keep current flag
-      }
-
-      // Format based on country
-      let formatted = value;
-      if (digitsOnly[0] === '1' && (country === 'US' || country === 'CA')) {
-        // US/CA formatting
-        if (digitsOnly.length === 1) {
-          formatted = `+1`;
-        } else if (digitsOnly.length <= 4) {
-          formatted = `+1 ${digitsOnly.slice(1)}`;
-        } else if (digitsOnly.length <= 7) {
-          formatted = `+1 ${digitsOnly.slice(1, 4)}-${digitsOnly.slice(4)}`;
-        } else {
-          formatted = `+1 ${digitsOnly.slice(1, 4)}-${digitsOnly.slice(4, 7)}-${digitsOnly.slice(7, 11)}`;
-        }
-      } else {
-        try {
-          const formatter = new AsYouType(country);
-          formatted = formatter.input(`+${digitsOnly}`);
-        } catch {
-          formatted = value;
-        }
-      }
-
+      const { formatted, country } = normalizePhoneInput(value);
+      setCurrentFlag(COUNTRY_FLAGS[country] || '🇺🇸');
       setDisplayValue(formatted);
     }
   }, [value]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const input = e.target.value;
-
-    // Extract just the digits (removing +, spaces, dashes, etc.)
     const digitsOnly = input.replace(/[^\d]/g, '');
 
-    console.log('[PhoneInput] Input:', input, 'Digits:', digitsOnly);
-
-    // Always ensure it starts with +
     if (!digitsOnly) {
+      setCurrentFlag(COUNTRY_FLAGS[detectedCountry] || '🇺🇸');
       setDisplayValue('+');
-      if (onChange) {
-        onChange('+');
-      }
+      if (onChange) onChange('+');
       return;
     }
 
-    // Rebuild with just digits
-    const rawPhone = `+${digitsOnly}`;
-
-    // Auto-detect country from calling code
-    const match = rawPhone.match(/^\+(\d{1,4})/);
-    let country: CountryCode = 'US';
-    if (match) {
-      const callingCode = match[1];
-      country = getCountryFromCallingCode(callingCode);
-      setCurrentFlag(COUNTRY_FLAGS[country] || '🇺🇸');
-    }
-
-    console.log('[PhoneInput] Detected country:', country, 'Raw phone:', rawPhone);
-
-    // Format the phone number for display
-    let formatted = rawPhone;
-
-    // Only apply US/CA formatting if we're SURE it's a +1 number
-    // (first digit is 1, which means it's definitely US/CA)
-    if (digitsOnly[0] === '1' && (country === 'US' || country === 'CA')) {
-      // US/CA formatting: +1 216-644-7650
-      if (digitsOnly.length === 1) {
-        formatted = `+1`;
-      } else if (digitsOnly.length <= 4) {
-        // +1 216
-        formatted = `+1 ${digitsOnly.slice(1)}`;
-      } else if (digitsOnly.length <= 7) {
-        // +1 216-644
-        formatted = `+1 ${digitsOnly.slice(1, 4)}-${digitsOnly.slice(4)}`;
-      } else {
-        // +1 216-644-7650
-        formatted = `+1 ${digitsOnly.slice(1, 4)}-${digitsOnly.slice(4, 7)}-${digitsOnly.slice(7, 11)}`;
-      }
-    } else {
-      // Use AsYouType for all other countries (including partial typing)
-      try {
-        const formatter = new AsYouType(country);
-        formatted = formatter.input(rawPhone);
-      } catch (error) {
-        console.error('Phone formatting error:', error);
-        formatted = rawPhone;
-      }
-    }
-
-    console.log('[PhoneInput] Formatted:', formatted);
-
+    const { rawPhone, formatted, country } = normalizePhoneInput(input);
+    setCurrentFlag(COUNTRY_FLAGS[country] || '🇺🇸');
     setDisplayValue(formatted);
-
-    // Emit raw E.164 format to parent (no formatting)
     if (onChange) {
       onChange(rawPhone);
     }

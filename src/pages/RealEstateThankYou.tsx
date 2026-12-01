@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { trackEvent } from "@/lib/posthog";
 
 declare global {
   interface Window {
@@ -32,11 +33,21 @@ const RealEstateThankYou = () => {
           url: "https://calendly.com/legalhalp/15-minute-legal-consult?hide_gdpr_banner=1&background_color=ffffff&text_color=1e293b&primary_color=d97706",
           parentElement: el,
         });
+        trackEvent("calendly_loaded", { page: "/realestate/thank-you" });
       }
     };
     document.head.appendChild(script);
 
+    const handleCalendlyMsg = (e: MessageEvent) => {
+      if (e.origin !== "https://calendly.com") return;
+      if (e.data?.event === "calendly.event_scheduled") {
+        trackEvent("calendly_booked", { page: "/realestate/thank-you" });
+      }
+    };
+    window.addEventListener("message", handleCalendlyMsg);
+
     return () => {
+      window.removeEventListener("message", handleCalendlyMsg);
       document.head.removeChild(link);
       document.head.removeChild(script);
     };

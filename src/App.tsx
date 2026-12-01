@@ -5,6 +5,7 @@ import Navbar from "./components/Navbar";
 import Seo from "./components/Seo";
 import A11yEnhancer from "./components/A11yEnhancer";
 import { captureAttributionFromUrl } from "./utils/attribution";
+import { initPostHog, trackPageview } from "./lib/posthog";
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -20,7 +21,16 @@ const AttributionCapture = () => {
   // /intake still gets attributed when the form posts.
   useEffect(() => {
     captureAttributionFromUrl();
+    initPostHog();
   }, []);
+  return null;
+};
+
+const PostHogPageview = () => {
+  const { pathname, search } = useLocation();
+  useEffect(() => {
+    trackPageview();
+  }, [pathname, search]);
   return null;
 };
 import Index from "./pages/Index";
@@ -58,6 +68,7 @@ const Layout = () => {
       <ScrollToTop />
       <Seo />
       <AttributionCapture />
+      <PostHogPageview />
       <A11yEnhancer />
       {!hideNavbar && <Navbar />}
       <div id="main-content" tabIndex={-1} className="outline-none">

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { trackEvent } from "@/lib/posthog";
 
 declare global {
   interface Window {
@@ -48,11 +49,21 @@ const ThankYou = () => {
           parentElement: el,
           ...(prefill ? { prefill } : {}),
         });
+        trackEvent("calendly_loaded", { page: "/lawyeroncall/thank-you", prefilled: Boolean(prefill?.email) });
       }
     };
     document.head.appendChild(script);
 
+    const handleCalendlyMsg = (e: MessageEvent) => {
+      if (e.origin !== "https://calendly.com") return;
+      if (e.data?.event === "calendly.event_scheduled") {
+        trackEvent("calendly_booked", { page: "/lawyeroncall/thank-you" });
+      }
+    };
+    window.addEventListener("message", handleCalendlyMsg);
+
     return () => {
+      window.removeEventListener("message", handleCalendlyMsg);
       document.head.removeChild(link);
       document.head.removeChild(script);
     };

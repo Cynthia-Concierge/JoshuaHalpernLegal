@@ -218,7 +218,6 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
                 name="phone"
                 autoComplete="tel"
                 inputMode="numeric"
-                maxLength={14}
                 required
                 value={phone}
                 onChange={(e) => { setPhone(formatUsPhoneAsYouType(e.target.value)); setPhoneError(""); }}

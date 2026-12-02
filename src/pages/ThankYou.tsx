@@ -92,6 +92,13 @@ const ThankYou = () => {
           </p>
         </div>
 
+        {/* Scope & pricing note (shown after lead is saved so qualified owners never bounce before capture) */}
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 mb-6 text-center text-sm text-slate-600">
+          <span className="font-semibold text-slate-900">Outside general counsel for business &amp; transactional matters</span>{" "}
+          (monthly plans start at <span className="font-semibold text-slate-900">$2,500/mo</span>, flat fee).{" "}
+          We do not handle litigation, court appearances, criminal, family/divorce, personal injury, or immigration.
+        </div>
+
         {/* Calendly Inline Embed */}
         <div className="border border-slate-200 rounded-2xl overflow-hidden mb-8 shadow-sm animate-slide-up">
           <div

@@ -41,13 +41,17 @@ function normalizeUsPhone(raw: string): string | null {
   return null;
 }
 
-function formatUsPhoneDisplay(raw: string): string {
-  const digits = raw.replace(/[^\d]/g, '');
-  const local = digits.length === 11 && digits.startsWith('1') ? digits.slice(1) : digits;
-  if (local.length === 10) {
-    return `(${local.slice(0, 3)}) ${local.slice(3, 6)}-${local.slice(6)}`;
+function formatUsPhoneAsYouType(raw: string): string {
+  let digits = raw.replace(/[^\d]/g, '');
+  // Strip leading US country code "1" from autofill/paste like "+1 (216) 444-0199" or "12164440199"
+  if (digits.length >= 11 && digits.startsWith('1')) {
+    digits = digits.slice(1);
   }
-  return raw;
+  digits = digits.slice(0, 10);
+  if (digits.length === 0) return '';
+  if (digits.length <= 3) return digits;
+  if (digits.length <= 6) return `(${digits.slice(0, 3)}) ${digits.slice(3)}`;
+  return `(${digits.slice(0, 3)}) ${digits.slice(3, 6)}-${digits.slice(6)}`;
 }
 
 const Disclaimer = () => (
@@ -213,11 +217,11 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
                 type="tel"
                 name="phone"
                 autoComplete="tel"
-                inputMode="tel"
+                inputMode="numeric"
+                maxLength={14}
                 required
                 value={phone}
-                onChange={(e) => { setPhone(e.target.value); setPhoneError(""); }}
-                onBlur={() => setPhone((prev) => formatUsPhoneDisplay(prev))}
+                onChange={(e) => { setPhone(formatUsPhoneAsYouType(e.target.value)); setPhoneError(""); }}
                 placeholder="(555) 123-4567"
                 className={`${INPUT} ${phoneError ? "border-red-400 focus:border-red-400" : ""}`}
               />

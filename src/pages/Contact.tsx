@@ -49,18 +49,13 @@ const Contact: React.FC = () => {
     };
   }, []);
 
-  // Listen for Calendly booking confirmation event and fire Schedule pixel
+  // Keep analytics; CRM owns qualified Meta booking conversions.
   useEffect(() => {
     const handleCalendlyEvent = (e: MessageEvent) => {
       if (e.origin !== 'https://calendly.com') return;
       if (e.data?.event === 'calendly.event_scheduled') {
         trackEvent("calendly_booked", { page: "/contact" });
-        if (window.fbq) {
-          window.fbq('track', 'Schedule', {
-            content_name: 'Legal Cost Audit Call',
-            content_category: 'legal_services',
-          });
-        }
+        // Meta Schedule is sent by the CRM only after screening the booking answers.
       }
     };
     window.addEventListener('message', handleCalendlyEvent);

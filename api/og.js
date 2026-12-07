@@ -26,84 +26,41 @@ export default async function handler() {
         height: '100%',
         display: 'flex',
         flexDirection: 'column',
-        padding: '72px 80px',
+        justifyContent: 'center',
+        padding: '90px 90px',
         color: '#ffffff',
         fontFamily: 'Inter',
         backgroundImage:
-          'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%)',
-        borderBottom: '6px solid #F2B13E',
+          'linear-gradient(135deg, #0a0f1d 0%, #131c30 50%, #0a0f1d 100%)',
       },
       [
-        // Top row: logo mark + esq badge
+        // Gold accent bar at top
+        h('div', {
+          display: 'flex',
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 6,
+          background: '#F2B13E',
+        }),
+        // Logo mark
+        {
+          type: 'img',
+          props: { src: LOGO_SVG, width: 48, height: 64 },
+        },
+        // Brand name
         h(
           'div',
           {
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
+            marginTop: 28,
+            fontSize: 22,
+            fontWeight: 600,
+            letterSpacing: 6,
+            color: '#F2B13E',
           },
-          [
-            // Logo mark
-            h(
-              'div',
-              {
-                display: 'flex',
-                alignItems: 'center',
-              },
-              [
-                { type: 'img', props: { src: LOGO_SVG, width: 44, height: 58 } },
-                h(
-                  'div',
-                  {
-                    display: 'flex',
-                    flexDirection: 'column',
-                    marginLeft: 16,
-                  },
-                  [
-                    h(
-                      'div',
-                      {
-                        display: 'flex',
-                        fontSize: 26,
-                        fontWeight: 800,
-                        letterSpacing: 1,
-                        color: '#F2B13E',
-                      },
-                      'LEGAL HALP'
-                    ),
-                    h(
-                      'div',
-                      {
-                        display: 'flex',
-                        fontSize: 14,
-                        fontWeight: 600,
-                        color: '#94a3b8',
-                        letterSpacing: 2,
-                        marginTop: 2,
-                      },
-                      'Outside General Counsel'
-                    ),
-                  ]
-                ),
-              ]
-            ),
-            // Esq badge
-            h(
-              'div',
-              {
-                display: 'flex',
-                border: '1px solid rgba(255,255,255,0.18)',
-                background: 'rgba(255,255,255,0.06)',
-                color: '#cbd5e1',
-                fontSize: 16,
-                fontWeight: 700,
-                letterSpacing: 3,
-                padding: '10px 24px',
-                borderRadius: 999,
-              },
-              'JOSHUA HALPERN, ESQ.'
-            ),
-          ]
+          'LEGAL HALP'
         ),
         // Headline
         h(
@@ -111,8 +68,8 @@ export default async function handler() {
           {
             display: 'flex',
             flexDirection: 'column',
-            marginTop: 56,
-            fontSize: 76,
+            marginTop: 48,
+            fontSize: 72,
             fontWeight: 800,
             lineHeight: 1.1,
             letterSpacing: -2,
@@ -126,68 +83,17 @@ export default async function handler() {
             ),
           ]
         ),
-        // Bottom feature pills
+        // Tagline
         h(
           'div',
           {
             display: 'flex',
-            marginTop: 'auto',
+            marginTop: 28,
+            fontSize: 24,
+            fontWeight: 600,
+            color: '#94a3b8',
           },
-          [
-            h(
-              'div',
-              {
-                display: 'flex',
-                alignItems: 'center',
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                borderRadius: 999,
-                padding: '14px 28px',
-                fontSize: 20,
-                fontWeight: 600,
-                color: '#e2e8f0',
-                marginRight: 14,
-                whiteSpace: 'nowrap',
-              },
-              [
-                h('div', {
-                  display: 'flex',
-                  width: 10,
-                  height: 10,
-                  borderRadius: 999,
-                  background: '#60a5fa',
-                  marginRight: 12,
-                }),
-                'Big-Firm M&A Experience',
-              ]
-            ),
-            h(
-              'div',
-              {
-                display: 'flex',
-                alignItems: 'center',
-                background: 'rgba(255,255,255,0.08)',
-                border: '1px solid rgba(255,255,255,0.15)',
-                borderRadius: 999,
-                padding: '14px 28px',
-                fontSize: 20,
-                fontWeight: 600,
-                color: '#e2e8f0',
-                whiteSpace: 'nowrap',
-              },
-              [
-                h('div', {
-                  display: 'flex',
-                  width: 10,
-                  height: 10,
-                  borderRadius: 999,
-                  background: '#F2B13E',
-                  marginRight: 12,
-                }),
-                'No Hourly Billing',
-              ]
-            ),
-          ]
+          'No hourly billing. Month-to-month.'
         ),
       ]
     ),

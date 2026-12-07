@@ -98,7 +98,7 @@ const Index = () => {
     const ogTitle = "Outside General Counsel, Embedded in Your Business | Legal Halp";
     const ogDesc =
       "Big-firm corporate counsel on one fixed monthly fee. Deals, governance, contracts, and real estate, handled by one senior attorney who knows your business.";
-    const ogImage = "https://legalhalplaw.com/api/og?v=5";
+    const ogImage = "https://legalhalplaw.com/api/og?v=6";
 
     document.title = ogTitle;
 

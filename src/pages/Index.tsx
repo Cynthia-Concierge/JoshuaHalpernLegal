@@ -192,6 +192,8 @@ const Index = () => {
           sessionStorage.setItem('lh_calendly_prefill', JSON.stringify({
             name: formData.name.trim(),
             email: formData.email.trim(),
+            phone: formData.phone.trim(),
+            additionalInfo: (formData.additionalInfo || "").trim(),
           }));
         } catch {
           // storage unavailable: Calendly just loads empty

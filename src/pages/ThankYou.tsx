@@ -19,33 +19,56 @@ declare global {
 
 const CALENDLY_BASE = "https://calendly.com/legalhalp/15-minute-legal-consult";
 
-function readPrefill(): { name?: string; email?: string } | undefined {
+interface CalendlyPrefill {
+  name?: string;
+  email?: string;
+  phone?: string;
+  additionalInfo?: string;
+}
+
+function readPrefill(): CalendlyPrefill | undefined {
   try {
     const raw = sessionStorage.getItem("lh_calendly_prefill");
     if (!raw) return undefined;
     const parsed = JSON.parse(raw);
     const name = typeof parsed.name === "string" && parsed.name.trim() ? parsed.name.trim() : undefined;
     const email = typeof parsed.email === "string" && parsed.email.trim() ? parsed.email.trim() : undefined;
-    if (!name && !email) return undefined;
-    return { name, email };
+    const phone = typeof parsed.phone === "string" && parsed.phone.trim() ? parsed.phone.trim() : undefined;
+    const additionalInfo = typeof parsed.additionalInfo === "string" && parsed.additionalInfo.trim() ? parsed.additionalInfo.trim() : undefined;
+    if (!name && !email && !phone && !additionalInfo) return undefined;
+    return { name, email, phone, additionalInfo };
   } catch {
     return undefined;
   }
 }
 
+function buildCalendlyParams(prefill?: CalendlyPrefill, inline = false): URLSearchParams {
+  const params = new URLSearchParams();
+  if (inline) {
+    params.set("hide_gdpr_banner", "1");
+    params.set("background_color", "ffffff");
+    params.set("text_color", "0f172a");
+    params.set("primary_color", "3b82f6");
+  }
+  if (prefill?.name) params.set("name", prefill.name);
+  if (prefill?.email) params.set("email", prefill.email);
+  if (prefill?.phone) {
+    params.set("location", prefill.phone);
+    params.set("a2", prefill.phone);
+  }
+  if (prefill?.additionalInfo) params.set("a1", prefill.additionalInfo);
+  const attr = getAttribution();
+  if (attr.utm_source) params.set("utm_source", attr.utm_source);
+  if (attr.utm_medium) params.set("utm_medium", attr.utm_medium);
+  if (attr.utm_campaign) params.set("utm_campaign", attr.utm_campaign);
+  if (attr.utm_content) params.set("utm_content", attr.utm_content);
+  if (attr.utm_term) params.set("utm_term", attr.utm_term);
+  return params;
+}
+
 const ThankYou = () => {
   const directCalendlyUrl = useMemo(() => {
-    const params = new URLSearchParams();
-    const prefill = readPrefill();
-    if (prefill?.name) params.set("name", prefill.name);
-    if (prefill?.email) params.set("email", prefill.email);
-    const attr = getAttribution();
-    if (attr.utm_source) params.set("utm_source", attr.utm_source);
-    if (attr.utm_medium) params.set("utm_medium", attr.utm_medium);
-    if (attr.utm_campaign) params.set("utm_campaign", attr.utm_campaign);
-    if (attr.utm_content) params.set("utm_content", attr.utm_content);
-    if (attr.utm_term) params.set("utm_term", attr.utm_term);
-    const qs = params.toString();
+    const qs = buildCalendlyParams(readPrefill(), false).toString();
     return qs ? `${CALENDLY_BASE}?${qs}` : CALENDLY_BASE;
   }, []);
 
@@ -64,10 +87,21 @@ const ThankYou = () => {
         ...(attr.utm_content ? { utmContent: attr.utm_content } : {}),
         ...(attr.utm_term ? { utmTerm: attr.utm_term } : {}),
       };
+      const inlineUrl = `${CALENDLY_BASE}?${buildCalendlyParams(prefill, true).toString()}`;
       (window.Calendly.initInlineWidget as (opts: Record<string, unknown>) => void)({
-        url: `${CALENDLY_BASE}?hide_gdpr_banner=1&background_color=ffffff&text_color=0f172a&primary_color=3b82f6`,
+        url: inlineUrl,
         parentElement: el,
-        ...(prefill ? { prefill } : {}),
+        ...(prefill ? {
+          prefill: {
+            ...(prefill.name ? { name: prefill.name } : {}),
+            ...(prefill.email ? { email: prefill.email } : {}),
+            ...(prefill.phone ? { location: prefill.phone } : {}),
+            customAnswers: {
+              ...(prefill.additionalInfo ? { a1: prefill.additionalInfo } : {}),
+              ...(prefill.phone ? { a2: prefill.phone } : {}),
+            },
+          },
+        } : {}),
         ...(Object.keys(utm).length ? { utm } : {}),
       });
       trackEvent("calendly_loaded", { page: "/lawyeroncall/thank-you", prefilled: Boolean(prefill?.email) });

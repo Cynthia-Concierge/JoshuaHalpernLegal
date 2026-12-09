@@ -121,6 +121,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
     if (!revenue) {
       trackEvent("form_validation_error", { modal: "lawyer_on_call", field: "revenue" });
       setRevenueError("Please choose your company's annual revenue.");
+      document.getElementById("lh-revenue-group")?.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
@@ -141,7 +142,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center px-2 py-2 sm:px-4 sm:py-4 bg-black/60 backdrop-blur-md animate-fade-in overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center px-2 py-3 sm:px-4 sm:py-6 bg-black/60 overflow-y-auto overscroll-contain"
       onClick={handleBackdropClick}
       style={{
         minHeight: '100dvh',
@@ -149,12 +150,10 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
       }}
     >
       <div
-        className="relative w-full max-w-[390px] sm:max-w-[420px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] animate-scale-in overflow-y-auto overflow-x-hidden"
+        className="relative w-full max-w-[390px] sm:max-w-[420px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] overflow-x-hidden my-auto"
         style={{
           marginTop: 'max(8px, env(safe-area-inset-top))',
-          marginBottom: 'max(8px, env(safe-area-inset-bottom))',
-          maxHeight: 'calc(100dvh - max(16px, env(safe-area-inset-top)) - max(16px, env(safe-area-inset-bottom)))',
-          WebkitOverflowScrolling: 'touch',
+          marginBottom: 'max(16px, env(safe-area-inset-bottom))',
         }}
       >
         {/* Close button */}
@@ -180,6 +179,32 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
           </div>
 
           <form className="space-y-3.5 sm:space-y-4" onSubmit={handleSubmit}>
+            {/* Annual revenue FIRST so mobile users tap before iOS keyboard opens */}
+            <div id="lh-revenue-group" className="group">
+              <label className={LABEL}>Company Annual Revenue</label>
+              <div className="grid grid-cols-2 gap-2">
+                {REVENUE_OPTIONS.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    onClick={() => { setRevenue(option); setRevenueError(""); }}
+                    className={`py-2.5 px-3 rounded-xl border text-[14px] font-semibold transition-all ${
+                      revenue === option
+                        ? "border-slate-900 bg-slate-900 text-white"
+                        : revenueError
+                        ? "border-red-300 bg-white text-slate-700 hover:border-slate-400"
+                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
+                    }`}
+                  >
+                    {option}
+                  </button>
+                ))}
+              </div>
+              {revenueError && (
+                <p className="mt-1 text-xs text-red-500">{revenueError}</p>
+              )}
+            </div>
+
             {/* Full Name */}
             <div className="group">
               <label className={LABEL}>Full Name</label>
@@ -226,30 +251,6 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
               />
               {phoneError && (
                 <p className="mt-1 text-xs text-red-500">{phoneError}</p>
-              )}
-            </div>
-
-            {/* Annual revenue */}
-            <div className="group">
-              <label className={LABEL}>Company Annual Revenue</label>
-              <div className="grid grid-cols-2 gap-2">
-                {REVENUE_OPTIONS.map((option) => (
-                  <button
-                    key={option}
-                    type="button"
-                    onClick={() => { setRevenue(option); setRevenueError(""); }}
-                    className={`py-2.5 px-3 rounded-xl border text-[14px] font-semibold transition-all ${
-                      revenue === option
-                        ? "border-slate-900 bg-slate-900 text-white"
-                        : "border-slate-200 bg-white text-slate-700 hover:border-slate-400"
-                    }`}
-                  >
-                    {option}
-                  </button>
-                ))}
-              </div>
-              {revenueError && (
-                <p className="mt-1 text-xs text-red-500">{revenueError}</p>
               )}
             </div>
 

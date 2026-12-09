@@ -26,7 +26,10 @@
  *     even on the first form submission.
  */
 
+import { registerAttributionProps } from '@/lib/posthog';
+
 const STORAGE_KEY = 'lh_attribution_v2';
+let memoryStored: Attribution | null = null;
 const LEGACY_SESSION_KEY = 'lh_attribution_v1';
 const TTL_MS = 90 * 24 * 60 * 60 * 1000; // 90 days, matching Meta's _fbp cookie
 
@@ -69,6 +72,7 @@ function buildFbcFromFbclid(fbclid: string): string {
 }
 
 function readStored(): Attribution | null {
+  if (memoryStored) return memoryStored;
   try {
     if (typeof localStorage !== 'undefined') {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -93,6 +97,14 @@ function readStored(): Attribution | null {
 }
 
 function writeStored(data: Attribution): void {
+  memoryStored = data;
+  registerAttributionProps({
+    utm_source: data.utm_source,
+    utm_medium: data.utm_medium,
+    utm_campaign: data.utm_campaign,
+    utm_content: data.utm_content,
+    utm_term: data.utm_term,
+  });
   try {
     if (typeof localStorage !== 'undefined') {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
@@ -163,6 +175,29 @@ export function getAttribution(): Attribution {
   const out: Attribution = {};
   const stored = readStored();
   if (stored) Object.assign(out, stored);
+
+  // Always fall back to live URL params + href when storage is blocked (iOS IAB / private mode).
+  if (typeof window !== 'undefined') {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      for (const key of UTM_KEYS) {
+        const v = params.get(key);
+        if (v && !out[key]) (out as Record<UtmKey, string>)[key] = v;
+      }
+      const fbclid = params.get('fbclid');
+      if (fbclid && !out.fbclid) out.fbclid = fbclid;
+      const gclid = params.get('gclid');
+      if (gclid && !out.gclid) out.gclid = gclid;
+      if (!out.landing_page && window.location.href) {
+        out.landing_page = window.location.href;
+      }
+      if (!out.referrer && typeof document !== 'undefined' && document.referrer) {
+        out.referrer = document.referrer;
+      }
+    } catch {
+      /* best-effort */
+    }
+  }
 
   const fbp = readCookie('_fbp');
   if (fbp) out._fbp = fbp;

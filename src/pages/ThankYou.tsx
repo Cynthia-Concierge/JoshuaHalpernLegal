@@ -1,7 +1,8 @@
-import { useEffect } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { useEffect, useMemo } from "react";
+import { CheckCircle2, ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { trackEvent } from "@/lib/posthog";
+import { getAttribution } from "@/utils/attribution";
 
 declare global {
   interface Window {
@@ -16,43 +17,82 @@ declare global {
   }
 }
 
-const ThankYou = () => {
-  // Load Calendly embed script
-  useEffect(() => {
-    const link = document.createElement("link");
-    link.href = "https://assets.calendly.com/assets/external/widget.css";
-    link.rel = "stylesheet";
-    document.head.appendChild(link);
+const CALENDLY_BASE = "https://calendly.com/legalhalp/15-minute-legal-consult";
 
-    const script = document.createElement("script");
-    script.src = "https://assets.calendly.com/assets/external/widget.js";
-    script.async = true;
-    script.onload = () => {
+function readPrefill(): { name?: string; email?: string } | undefined {
+  try {
+    const raw = sessionStorage.getItem("lh_calendly_prefill");
+    if (!raw) return undefined;
+    const parsed = JSON.parse(raw);
+    const name = typeof parsed.name === "string" && parsed.name.trim() ? parsed.name.trim() : undefined;
+    const email = typeof parsed.email === "string" && parsed.email.trim() ? parsed.email.trim() : undefined;
+    if (!name && !email) return undefined;
+    return { name, email };
+  } catch {
+    return undefined;
+  }
+}
+
+const ThankYou = () => {
+  const directCalendlyUrl = useMemo(() => {
+    const params = new URLSearchParams();
+    const prefill = readPrefill();
+    if (prefill?.name) params.set("name", prefill.name);
+    if (prefill?.email) params.set("email", prefill.email);
+    const attr = getAttribution();
+    if (attr.utm_source) params.set("utm_source", attr.utm_source);
+    if (attr.utm_medium) params.set("utm_medium", attr.utm_medium);
+    if (attr.utm_campaign) params.set("utm_campaign", attr.utm_campaign);
+    if (attr.utm_content) params.set("utm_content", attr.utm_content);
+    if (attr.utm_term) params.set("utm_term", attr.utm_term);
+    const qs = params.toString();
+    return qs ? `${CALENDLY_BASE}?${qs}` : CALENDLY_BASE;
+  }, []);
+
+  // Load Calendly embed script cleanly (handles cached script & React remounts)
+  useEffect(() => {
+    const mountWidget = () => {
       const el = document.getElementById("calendly-embed");
-      if (el && window.Calendly) {
-        // Name and email carried over from the intake form, if available.
-        let prefill: { name?: string; email?: string } | undefined;
-        try {
-          const raw = sessionStorage.getItem("lh_calendly_prefill");
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            prefill = {
-              name: typeof parsed.name === "string" ? parsed.name : undefined,
-              email: typeof parsed.email === "string" ? parsed.email : undefined,
-            };
-          }
-        } catch {
-          prefill = undefined;
-        }
-        window.Calendly.initInlineWidget({
-          url: "https://calendly.com/legalhalp/15-minute-legal-consult?hide_gdpr_banner=1&background_color=ffffff&text_color=0f172a&primary_color=3b82f6",
-          parentElement: el,
-          ...(prefill ? { prefill } : {}),
-        });
-        trackEvent("calendly_loaded", { page: "/lawyeroncall/thank-you", prefilled: Boolean(prefill?.email) });
-      }
+      if (!el || !window.Calendly) return;
+      el.innerHTML = "";
+      const prefill = readPrefill();
+      const attr = getAttribution();
+      const utm = {
+        ...(attr.utm_campaign ? { utmCampaign: attr.utm_campaign } : {}),
+        ...(attr.utm_source ? { utmSource: attr.utm_source } : {}),
+        ...(attr.utm_medium ? { utmMedium: attr.utm_medium } : {}),
+        ...(attr.utm_content ? { utmContent: attr.utm_content } : {}),
+        ...(attr.utm_term ? { utmTerm: attr.utm_term } : {}),
+      };
+      (window.Calendly.initInlineWidget as (opts: Record<string, unknown>) => void)({
+        url: `${CALENDLY_BASE}?hide_gdpr_banner=1&background_color=ffffff&text_color=0f172a&primary_color=3b82f6`,
+        parentElement: el,
+        ...(prefill ? { prefill } : {}),
+        ...(Object.keys(utm).length ? { utm } : {}),
+      });
+      trackEvent("calendly_loaded", { page: "/lawyeroncall/thank-you", prefilled: Boolean(prefill?.email) });
     };
-    document.head.appendChild(script);
+
+    let linkEl = document.querySelector('link[href="https://assets.calendly.com/assets/external/widget.css"]') as HTMLLinkElement | null;
+    if (!linkEl) {
+      linkEl = document.createElement("link");
+      linkEl.href = "https://assets.calendly.com/assets/external/widget.css";
+      linkEl.rel = "stylesheet";
+      document.head.appendChild(linkEl);
+    }
+
+    let scriptEl = document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]') as HTMLScriptElement | null;
+    if (window.Calendly) {
+      mountWidget();
+    } else if (scriptEl) {
+      scriptEl.addEventListener("load", mountWidget, { once: true });
+    } else {
+      scriptEl = document.createElement("script");
+      scriptEl.src = "https://assets.calendly.com/assets/external/widget.js";
+      scriptEl.async = true;
+      scriptEl.addEventListener("load", mountWidget, { once: true });
+      document.head.appendChild(scriptEl);
+    }
 
     const handleCalendlyMsg = (e: MessageEvent) => {
       if (e.origin !== "https://calendly.com") return;
@@ -64,8 +104,6 @@ const ThankYou = () => {
 
     return () => {
       window.removeEventListener("message", handleCalendlyMsg);
-      document.head.removeChild(link);
-      document.head.removeChild(script);
     };
   }, []);
 
@@ -99,12 +137,29 @@ const ThankYou = () => {
           We do not handle litigation, court appearances, criminal, family/divorce, personal injury, or immigration.
         </div>
 
+        {/* Direct Calendly Fallback for iOS Safari / In-App Browsers (ITP cookie blocks) */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-blue-50/70 border border-blue-200 rounded-2xl px-5 py-3.5 mb-4">
+          <p className="text-sm text-slate-700 text-center sm:text-left">
+            Pick a time below — or if the calendar won&apos;t advance on your phone, open it directly:
+          </p>
+          <a
+            href={directCalendlyUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent("calendly_direct_clicked", { page: "/lawyeroncall/thank-you" })}
+            className="shrink-0 inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors"
+          >
+            Open Calendar Directly
+            <ExternalLink className="w-4 h-4" />
+          </a>
+        </div>
+
         {/* Calendly Inline Embed */}
-        <div className="border border-slate-200 rounded-2xl overflow-hidden mb-8 shadow-sm animate-slide-up">
+        <div className="border border-slate-200 rounded-2xl mb-8 shadow-sm animate-slide-up">
           <div
             id="calendly-embed"
             style={{ minWidth: "320px" }}
-            className="h-[900px] sm:h-[760px]"
+            className="min-h-[960px] h-[960px] sm:min-h-[780px] sm:h-[780px]"
           />
         </div>
 

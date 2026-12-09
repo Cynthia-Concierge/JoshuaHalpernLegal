@@ -15,6 +15,7 @@ export function initPostHog(): void {
       capture_pageview: false,
       capture_pageleave: true,
       autocapture: true,
+      capture_exceptions: true,
       session_recording: {
         maskAllInputs: true,
         maskTextSelector: '[data-ph-mask]',
@@ -44,6 +45,22 @@ export function trackEvent(event: string, properties?: Record<string, unknown>):
   try {
     initPostHog();
     posthog.capture(event, properties || {});
+  } catch {
+    // ignore
+  }
+}
+
+export function registerAttributionProps(props: Record<string, string | undefined>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    initPostHog();
+    const clean: Record<string, string> = {};
+    for (const [k, v] of Object.entries(props)) {
+      if (v) clean[k] = v;
+    }
+    if (Object.keys(clean).length) {
+      posthog.register(clean);
+    }
   } catch {
     // ignore
   }

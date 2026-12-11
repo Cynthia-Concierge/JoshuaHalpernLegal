@@ -187,19 +187,22 @@ const Index = () => {
           utm_campaign: attribution.utm_campaign || "",
           utm_content: attribution.utm_content || "",
         });
-        // Pre-fill the Calendly embed on the thank-you page so they don't retype.
+        const isUnder250k = /under \$250k/i.test(formData.businessType || "");
+        // Pre-fill the Calendly embed on the thank-you page so they don't retype,
+        // and carry the under-$250K flag so non-qualifying leads don't see Calendly.
         try {
           sessionStorage.setItem('lh_calendly_prefill', JSON.stringify({
             name: formData.name.trim(),
             email: formData.email.trim(),
             phone: formData.phone.trim(),
             additionalInfo: (formData.additionalInfo || "").trim(),
+            under250k: isUnder250k,
           }));
         } catch {
-          // storage unavailable: Calendly just loads empty
+          // storage unavailable: route state below still carries under250k
         }
         setIsModalOpen(false);
-        navigate('/lawyeroncall/thank-you');
+        navigate('/lawyeroncall/thank-you', { state: { under250k: isUnder250k } });
       } else {
         trackEvent("form_submit_error", { page: "/lawyeroncall", status: response.status });
         console.error('Failed to submit form');

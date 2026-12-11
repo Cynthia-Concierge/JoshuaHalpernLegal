@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from "react";
 import { CheckCircle2, ExternalLink } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { trackEvent } from "@/lib/posthog";
 import { getAttribution } from "@/utils/attribution";
 
@@ -24,6 +24,7 @@ interface CalendlyPrefill {
   email?: string;
   phone?: string;
   additionalInfo?: string;
+  under250k?: boolean;
 }
 
 function readPrefill(): CalendlyPrefill | undefined {
@@ -35,8 +36,9 @@ function readPrefill(): CalendlyPrefill | undefined {
     const email = typeof parsed.email === "string" && parsed.email.trim() ? parsed.email.trim() : undefined;
     const phone = typeof parsed.phone === "string" && parsed.phone.trim() ? parsed.phone.trim() : undefined;
     const additionalInfo = typeof parsed.additionalInfo === "string" && parsed.additionalInfo.trim() ? parsed.additionalInfo.trim() : undefined;
-    if (!name && !email && !phone && !additionalInfo) return undefined;
-    return { name, email, phone, additionalInfo };
+    const under250k = parsed.under250k === true;
+    if (!name && !email && !phone && !additionalInfo && !under250k) return undefined;
+    return { name, email, phone, additionalInfo, under250k };
   } catch {
     return undefined;
   }
@@ -67,13 +69,25 @@ function buildCalendlyParams(prefill?: CalendlyPrefill, inline = false): URLSear
 }
 
 const ThankYou = () => {
+  const location = useLocation();
+  const isUnder250k = useMemo(() => {
+    const stateFlag = (location.state as { under250k?: boolean } | null)?.under250k;
+    if (typeof stateFlag === "boolean") return stateFlag;
+    return Boolean(readPrefill()?.under250k);
+  }, [location.state]);
+
   const directCalendlyUrl = useMemo(() => {
     const qs = buildCalendlyParams(readPrefill(), false).toString();
     return qs ? `${CALENDLY_BASE}?${qs}` : CALENDLY_BASE;
   }, []);
 
-  // Load Calendly embed script cleanly (handles cached script & React remounts)
+  // Load Calendly embed script cleanly (handles cached script & React remounts).
+  // Skip completely for Under-$250K submissions so non-qualifying leads never book.
   useEffect(() => {
+    if (isUnder250k) {
+      trackEvent("thank_you_under_250k_gated", { page: "/lawyeroncall/thank-you" });
+      return;
+    }
     const mountWidget = () => {
       const el = document.getElementById("calendly-embed");
       if (!el || !window.Calendly) return;
@@ -139,7 +153,51 @@ const ThankYou = () => {
     return () => {
       window.removeEventListener("message", handleCalendlyMsg);
     };
-  }, []);
+  }, [isUnder250k]);
+
+  if (isUnder250k) {
+    return (
+      <div className="min-h-screen bg-white px-4 py-12">
+        <div className="max-w-2xl mx-auto">
+          <div className="flex justify-center mb-8">
+            <div className="w-20 h-20 bg-slate-100 rounded-full flex items-center justify-center animate-scale-in">
+              <CheckCircle2 className="w-12 h-12 text-slate-500" />
+            </div>
+          </div>
+
+          <div className="text-center mb-8 animate-fade-in">
+            <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
+              Thanks for Reaching Out.
+            </h1>
+            <p className="text-lg text-slate-600">
+              We&apos;ve received your info.
+            </p>
+          </div>
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 mb-8 text-slate-700 space-y-4">
+            <p className="font-semibold text-slate-900">
+              Lawyer On Call is built for established businesses generating $250K+ in annual revenue.
+            </p>
+            <p className="text-sm leading-relaxed text-slate-600">
+              Our flat-fee outside general counsel plans start at <span className="font-semibold text-slate-900">$2,500/month</span>, which typically isn&apos;t cost-effective for businesses under $250K in annual revenue. Because of that, we don&apos;t schedule intro consultations at this stage.
+            </p>
+            <p className="text-sm leading-relaxed text-slate-600">
+              We&apos;d love to work with you as your business grows. If you selected the wrong revenue range by mistake, you can head back and resubmit the form.
+            </p>
+          </div>
+
+          <div className="text-center mt-8">
+            <Link
+              to="/lawyeroncall"
+              className="text-blue-600 hover:text-blue-500 text-sm font-medium underline transition-colors"
+            >
+              ← Back to Lawyer On Call
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-white px-4 py-12">

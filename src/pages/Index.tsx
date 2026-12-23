@@ -1,3 +1,4 @@
+import type { TextPreference } from "@/components/ui/inquiry-texts";
 import { useState, useRef, useEffect } from "react";
 import HeroFade from "@/components/HeroFade";
 import { useNavigate } from "react-router-dom";
@@ -137,6 +138,7 @@ const Index = () => {
     name: string;
     email: string;
     phone: string;
+    preference: TextPreference;
     businessType?: string;
     mainNeed?: string;
     state?: string;
@@ -167,6 +169,7 @@ const Index = () => {
           additional_info: formData.additionalInfo || '',
           tags: ['website', 'applied-legal-halp'],
           ...attribution,
+          ...formData.preference,
         })
       });
 
@@ -174,7 +177,8 @@ const Index = () => {
         let leadId: number | undefined;
         try {
           const data = await response.clone().json();
-          if (typeof data?.lead_id === "number") leadId = data.lead_id;
+          const id = Number(data?.lead_id);
+          if (Number.isSafeInteger(id) && id > 0) leadId = id;
         } catch {
           // ignore
         }

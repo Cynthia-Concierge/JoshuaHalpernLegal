@@ -1,3 +1,4 @@
+import { InquiryTexts, useInquiryTexts, type TextPreference } from "@/components/ui/inquiry-texts";
 import React, { useState } from 'react';
 import { isValidPhoneNumber } from 'libphonenumber-js';
 import { X, Lock, ArrowRight } from 'lucide-react';
@@ -10,8 +11,9 @@ interface RealEstateContactModalProps {
     name: string;
     email: string;
     phone: string;
+    preference: TextPreference;
     mainNeed: string;
-  }) => void;
+  }) => void | Promise<void>;
 }
 
 function isValidEmail(email: string): boolean {
@@ -19,9 +21,11 @@ function isValidEmail(email: string): boolean {
 }
 
 const RealEstateContactModal: React.FC<RealEstateContactModalProps> = ({ isOpen, onClose, onSubmit }) => {
+  const texts = useInquiryTexts(isOpen);
   const [phone, setPhone] = useState("");
   const [emailError, setEmailError] = useState("");
   const [phoneError, setPhoneError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [formError, setFormError] = useState("");
   const [showDisqualified, setShowDisqualified] = useState(false);
 
@@ -38,6 +42,7 @@ const RealEstateContactModal: React.FC<RealEstateContactModalProps> = ({ isOpen,
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     const form = e.currentTarget;
     const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
     const email = (form.elements.namedItem("email") as HTMLInputElement).value.trim();
@@ -62,16 +67,21 @@ const RealEstateContactModal: React.FC<RealEstateContactModalProps> = ({ isOpen,
     }
     setFormError("");
 
-    onSubmit({ name, email, phone, mainNeed });
+    setSubmitting(true);
+    try {
+      await onSubmit({ name, email, phone, mainNeed, preference: texts.preference(email, phone) });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (e.target === e.currentTarget) onClose();
+    if (!submitting && e.target === e.currentTarget) onClose();
   };
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center px-2 py-2 sm:px-4 sm:py-4 bg-black/60 backdrop-blur-md animate-fade-in overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-[100] flex items-start justify-center px-2 py-2 sm:px-4 sm:py-4 bg-black/60 backdrop-blur-md animate-fade-in overflow-y-auto overscroll-contain"
       onClick={handleBackdropClick}
       style={{
         minHeight: '100dvh',
@@ -79,7 +89,7 @@ const RealEstateContactModal: React.FC<RealEstateContactModalProps> = ({ isOpen,
       }}
     >
       <div
-        className="relative w-full max-w-[390px] sm:max-w-[420px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] animate-scale-in overflow-y-auto overflow-x-hidden"
+        className="relative w-full max-w-[390px] sm:max-w-[420px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] animate-scale-in overflow-y-auto overflow-x-hidden my-auto"
         style={{
           marginTop: 'max(8px, env(safe-area-inset-top))',
           marginBottom: 'max(8px, env(safe-area-inset-bottom))',
@@ -88,7 +98,7 @@ const RealEstateContactModal: React.FC<RealEstateContactModalProps> = ({ isOpen,
         }}
       >
         <button
-          onClick={onClose}
+          disabled={submitting} onClick={onClose}
           className="absolute top-3 right-3 sm:top-5 sm:right-5 p-1.5 rounded-full hover:bg-slate-100 transition-colors z-10"
           aria-label="Close modal"
         >
@@ -147,7 +157,7 @@ const RealEstateContactModal: React.FC<RealEstateContactModalProps> = ({ isOpen,
             {/* Phone */}
             <div className="group">
               <label className="block text-[11px] font-semibold text-slate-500 mb-2 uppercase tracking-widest">
-                Best Number to Text You
+                Phone Number
               </label>
               <PhoneInput
                 value={phone}
@@ -189,18 +199,20 @@ const RealEstateContactModal: React.FC<RealEstateContactModalProps> = ({ isOpen,
               <p className="text-sm text-red-500 text-center font-medium">{formError}</p>
             )}
 
+            <InquiryTexts checked={texts.checked} onChange={texts.onChange} disabled={submitting} />
+
             {/* CTA */}
             <div className="pt-1">
               <button
                 type="submit"
-                disabled={showDisqualified}
+                disabled={showDisqualified || submitting}
                 className={`w-full font-semibold py-4 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2.5 group text-[15px] ${
                   showDisqualified
                     ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
                     : 'bg-slate-900 hover:bg-slate-800 text-white'
                 }`}
               >
-                <span>Get Started</span>
+                <span>{submitting ? "Submitting..." : "Get Started"}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
             </div>

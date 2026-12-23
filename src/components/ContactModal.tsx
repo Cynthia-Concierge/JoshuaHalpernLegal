@@ -1,3 +1,4 @@
+import { InquiryTexts, useInquiryTexts, type TextPreference } from "@/components/ui/inquiry-texts";
 import React, { useEffect, useState } from 'react';
 import { isValidPhoneNumber } from 'libphonenumber-js';
 import { X, Lock, ArrowRight } from 'lucide-react';
@@ -10,6 +11,7 @@ interface ContactModalProps {
     name: string;
     email: string;
     phone: string;
+    preference: TextPreference;
     businessType?: string;
     state?: string;
     additionalInfo?: string;
@@ -67,6 +69,7 @@ const Disclaimer = () => (
 );
 
 const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }) => {
+  const texts = useInquiryTexts(isOpen);
   const [phone, setPhone] = useState("");
   const [revenue, setRevenue] = useState("");
   const [emailError, setEmailError] = useState("");
@@ -132,6 +135,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
         name,
         email,
         phone: e164Phone,
+        preference: texts.preference(email, e164Phone),
         businessType: `Annual revenue: ${revenue}`,
         additionalInfo,
       });
@@ -142,7 +146,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center px-2 py-3 sm:px-4 sm:py-6 bg-black/60 overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-[100] flex items-start justify-center px-2 py-3 sm:px-4 sm:py-6 bg-black/60 overflow-y-auto overscroll-contain"
       onClick={handleBackdropClick}
       style={{
         minHeight: '100dvh',
@@ -152,8 +156,8 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
       <div
         className="relative w-full max-w-[390px] sm:max-w-[420px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] overflow-x-hidden my-auto"
         style={{
-          marginTop: 'max(8px, env(safe-area-inset-top))',
-          marginBottom: 'max(16px, env(safe-area-inset-bottom))',
+          paddingTop: 'env(safe-area-inset-top)',
+          paddingBottom: 'env(safe-area-inset-bottom)',
         }}
       >
         {/* Close button */}
@@ -237,7 +241,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
 
             {/* Phone — native tel input so iOS/Android autofill & cursor never fight a forced +1 prefix */}
             <div className="group">
-              <label className={LABEL}>Best Number to Text You</label>
+              <label className={LABEL}>Phone Number</label>
               <input
                 type="tel"
                 name="phone"
@@ -267,6 +271,8 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
               />
             </div>
 
+            <InquiryTexts checked={texts.checked} onChange={texts.onChange} disabled={submitting} />
+
             {/* CTA */}
             <div className="pt-1">
               <button
@@ -274,7 +280,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
                 disabled={submitting}
                 className="w-full font-semibold py-4 px-6 rounded-xl transition-all duration-200 flex items-center justify-center gap-2.5 group text-[15px] bg-slate-900 hover:bg-slate-800 disabled:opacity-60 text-white"
               >
-                <span>{submitting ? "Opening Calendar..." : "Continue to Pick a Time"}</span>
+                <span>{submitting ? "Submitting..." : revenue === "Under $250K" ? "Submit Inquiry" : "Continue to Pick a Time"}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
               </button>
             </div>

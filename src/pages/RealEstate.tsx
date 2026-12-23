@@ -1,3 +1,4 @@
+import type { TextPreference } from "@/components/ui/inquiry-texts";
 import { useState, useRef, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Footer from "@/components/Footer";
@@ -168,6 +169,7 @@ const RealEstate = () => {
     name: string;
     email: string;
     phone: string;
+    preference: TextPreference;
     mainNeed: string;
   }) => {
     try {
@@ -190,6 +192,7 @@ const RealEstate = () => {
           main_need: formData.mainNeed,
           tags: ['website', 'real-estate-investor'],
           ...attribution,
+          ...formData.preference,
         })
       });
 

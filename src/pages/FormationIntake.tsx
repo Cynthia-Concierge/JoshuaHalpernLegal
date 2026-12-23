@@ -11,7 +11,7 @@ import {
   Clock,
 } from "lucide-react";
 import { FORM_SUBMIT_URL } from "@/config";
-import { SmsConsent } from "@/components/ui/sms-consent";
+import { InquiryTexts, useInquiryTexts } from "@/components/ui/inquiry-texts";
 import { getAttribution } from "@/utils/attribution";
 
 const US_STATES = [
@@ -57,11 +57,11 @@ const FormationIntake: React.FC = () => {
   const navigate = useNavigate();
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
-  const [smsConsent, setSmsConsent] = useState(false);
-  const [consentError, setConsentError] = useState("");
+  const texts = useInquiryTexts();
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submitting) return;
     setSubmitting(true);
 
     const form = e.currentTarget;
@@ -104,14 +104,9 @@ const FormationIntake: React.FC = () => {
       source: "Website - Formation Intake",
       tags: ["website", "formation intake"],
       ...getAttribution(),
+      form_type: "formation",
+      ...texts.preference(email, phone),
     };
-
-    if (!smsConsent) {
-      setConsentError("Please agree to receive SMS messages to continue.");
-      setSubmitting(false);
-      return;
-    }
-    setConsentError("");
 
     setSubmitError(null);
     try {
@@ -308,11 +303,9 @@ const FormationIntake: React.FC = () => {
 
               {/* Consent & Submit */}
               <div className="pt-2 pb-4">
-                <SmsConsent
-                  checked={smsConsent}
-                  onChange={(checked) => { setSmsConsent(checked); setConsentError(""); }}
-                  error={consentError}
-                />
+                <div className="mb-4">
+                  <InquiryTexts checked={texts.checked} onChange={texts.onChange} disabled={submitting} />
+                </div>
 
                 {submitError && (
                   <div className="mb-4 p-4 rounded-xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium">

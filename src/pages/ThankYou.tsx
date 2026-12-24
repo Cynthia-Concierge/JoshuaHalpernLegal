@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, ExternalLink } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { trackEvent } from "@/lib/posthog";
@@ -70,6 +70,8 @@ function buildCalendlyParams(prefill?: CalendlyPrefill, inline = false): URLSear
 
 const ThankYou = () => {
   const location = useLocation();
+  const [calendar, setCalendar] = useState<"loading" | "slow" | "ready" | "selected" | "booked">("loading");
+  const zone = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone?.replace(/_/g, " "), []);
   const isUnder250k = useMemo(() => {
     const stateFlag = (location.state as { under250k?: boolean } | null)?.under250k;
     if (typeof stateFlag === "boolean") return stateFlag;
@@ -142,15 +144,30 @@ const ThankYou = () => {
       document.head.appendChild(scriptEl);
     }
 
+    const timer = window.setTimeout(() => {
+      setCalendar(current => current === "loading" ? "slow" : current);
+    }, 8000);
     const handleCalendlyMsg = (e: MessageEvent) => {
       if (e.origin !== "https://calendly.com") return;
+      const frame = document.querySelector<HTMLIFrameElement>("#calendly-embed iframe");
+      if (!frame || frame.contentWindow !== e.source) return;
+      if (e.data?.event === "calendly.event_type_viewed") {
+        setCalendar(s => s === "booked" ? s : "ready");
+        trackEvent("consult_calendar_ready", { page: "/lawyeroncall/thank-you" });
+      }
+      if (e.data?.event === "calendly.date_and_time_selected") {
+        setCalendar(s => s === "booked" ? s : "selected");
+        trackEvent("consult_time_selected", { page: "/lawyeroncall/thank-you" });
+      }
       if (e.data?.event === "calendly.event_scheduled") {
+        setCalendar("booked");
         trackEvent("calendly_booked", { page: "/lawyeroncall/thank-you" });
       }
     };
     window.addEventListener("message", handleCalendlyMsg);
 
     return () => {
+      window.clearTimeout(timer);
       window.removeEventListener("message", handleCalendlyMsg);
     };
   }, [isUnder250k]);
@@ -200,57 +217,42 @@ const ThankYou = () => {
   }
 
   return (
-    <div className="min-h-screen bg-white px-4 py-12">
+    <div className="min-h-screen bg-white px-3 sm:px-5 py-5 sm:py-8">
       <div className="max-w-3xl mx-auto">
-        {/* Success Icon */}
-        <div className="flex justify-center mb-8">
-          <div className="w-20 h-20 bg-blue-50 rounded-full flex items-center justify-center animate-scale-in">
-            <CheckCircle2 className="w-12 h-12 text-blue-500" />
-          </div>
-        </div>
-
-        {/* Main Content */}
-        <div className="text-center mb-8 animate-fade-in">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
-            Thanks. Let's Find a Time.
+        <header className="text-center">
+          <p className="flex items-center justify-center gap-2 text-sm font-semibold text-emerald-700">
+            <CheckCircle2 className="h-4 w-4" /> Inquiry received
+          </p>
+          <h1 className="mt-2 text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight" aria-live="polite">
+            {calendar === "booked" ? "Your consultation is booked" : calendar === "selected" ? "Confirm your details below" : "Choose a time for your 15-minute call"}
           </h1>
-          <p className="text-xl text-slate-600 mb-2">
-            We've got your info and will reach out shortly to schedule your consultation.
-          </p>
-          <p className="text-slate-500">
-            Don't want to wait? Book your call right here.
-          </p>
-        </div>
-
-        {/* Scope & pricing note (shown after lead is saved so qualified owners never bounce before capture) */}
-        <div className="bg-slate-50 border border-slate-200 rounded-2xl px-5 py-4 mb-6 text-center text-sm text-slate-600">
-          <span className="font-semibold text-slate-900">Outside general counsel for business &amp; transactional matters</span>{" "}
-          (monthly plans start at <span className="font-semibold text-slate-900">$2,500/mo</span>, flat fee).{" "}
-          We do not handle litigation, court appearances, criminal, family/divorce, personal injury, or immigration.
-        </div>
-
-        {/* Direct Calendly Fallback for iOS Safari / In-App Browsers (ITP cookie blocks) */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-blue-50/70 border border-blue-200 rounded-2xl px-5 py-3.5 mb-4">
-          <p className="text-sm text-slate-700 text-center sm:text-left">
-            Pick a time below — or if the calendar won&apos;t advance on your phone, open it directly:
-          </p>
-          <a
-            href={directCalendlyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent("calendly_direct_clicked", { page: "/lawyeroncall/thank-you" })}
-            className="shrink-0 inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors"
-          >
-            Open Calendar Directly
-            <ExternalLink className="w-4 h-4" />
-          </a>
-        </div>
-
+          {calendar === "booked" ? (
+            <p className="my-4 text-slate-600">Check your email for the calendar invitation and call details.</p>
+          ) : (
+            <>
+              <p className="mt-2 text-sm text-slate-600">
+                {calendar === "selected" ? "Finish scheduling in the calendar to reserve your time." : "Select a date and time, then confirm your appointment."}
+                {zone && <span className="block text-xs mt-1">Your device time zone is {zone}. Check the calendar time zone before booking.</span>}
+              </p>
+              <p className="mt-3 text-sm text-slate-700">Business and transactional counsel · Monthly plans from <strong>$2,500</strong></p>
+              <p className="text-xs text-slate-500">We do not handle litigation, court appearances, criminal, family, divorce, personal injury or immigration matters.</p>
+              <div className="my-3" role="status">
+                {calendar === "slow" && <p className="text-sm text-slate-700">Calendar taking too long? Continue in a new tab.</p>}
+                <a href={directCalendlyUrl} target="_blank" rel="noopener noreferrer"
+                  onClick={() => trackEvent("calendly_direct_clicked", { page: "/lawyeroncall/thank-you", calendar })}
+                  className={"inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold " +
+                    (calendar === "slow" ? "bg-blue-700 text-white" : "text-blue-700 underline underline-offset-4")}>
+                  Open calendar in a new tab <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            </>
+          )}
+        </header>
         {/* Calendly Inline Embed */}
-        <div className="border border-slate-200 rounded-2xl mb-8 shadow-sm animate-slide-up">
+        <div className="-mx-3 sm:mx-0 sm:border border-slate-200 rounded-2xl mb-8 shadow-sm">
           <div
             id="calendly-embed"
-            style={{ minWidth: "320px" }}
+            style={{ width: "100%" }}
             className="min-h-[960px] h-[960px] sm:min-h-[780px] sm:h-[780px]"
           />
         </div>

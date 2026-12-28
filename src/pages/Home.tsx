@@ -37,7 +37,7 @@ const Home: React.FC = () => {
       {/* ============================================= */}
       {/* SECTION 1: Hero                               */}
       {/* ============================================= */}
-      <section className="relative pt-12 pb-28 lg:pt-20 lg:pb-40 overflow-hidden bg-slate-900">
+      <section className="relative pt-12 pb-36 lg:pt-20 lg:pb-52 overflow-hidden bg-slate-900">
         {/* Background layers */}
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
         <div
@@ -170,7 +170,7 @@ const Home: React.FC = () => {
       {/* ============================================= */}
       <section
         id="retainer"
-        className="py-20 md:py-28 bg-slate-50 relative overflow-hidden"
+        className="pt-12 pb-20 md:pt-14 md:pb-28 bg-slate-50 relative overflow-hidden"
       >
         <div className="container mx-auto px-4 lg:px-8 relative z-10">
           <div className="max-w-5xl mx-auto">

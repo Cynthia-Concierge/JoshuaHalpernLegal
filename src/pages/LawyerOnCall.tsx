@@ -169,7 +169,7 @@ const LawyerOnCall: React.FC = () => {
       {/* ============================================= */}
       {/* HERO                                          */}
       {/* ============================================= */}
-      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden bg-slate-900">
+      <section className="relative pt-12 pb-36 lg:pt-20 lg:pb-52 overflow-hidden bg-slate-900">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
         <div
           className="absolute inset-0 z-0 opacity-[0.04]"

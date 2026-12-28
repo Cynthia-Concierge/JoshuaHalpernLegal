@@ -281,7 +281,7 @@ const Index = () => {
       </nav>
 
       {/* ── Hero ── */}
-      <section className="relative pt-28 pb-28 lg:pt-36 lg:pb-40 overflow-hidden bg-slate-900">
+      <section className="relative pt-28 pb-36 lg:pt-36 lg:pb-52 overflow-hidden bg-slate-900">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
         <div className="absolute inset-0 z-0 opacity-[0.04]" style={DOT_PATTERN} />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full z-0 pointer-events-none">
@@ -384,7 +384,7 @@ const Index = () => {
       </section>
 
       {/* ── Retainer ── */}
-      <section id="retainer" className="py-20 md:py-28 bg-slate-50 relative overflow-hidden">
+      <section id="retainer" className="pt-12 pb-20 md:pt-14 md:pb-28 bg-slate-50 relative overflow-hidden">
         <div className="container mx-auto px-4 lg:px-8 relative z-10">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-12">

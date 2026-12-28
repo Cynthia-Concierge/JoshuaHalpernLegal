@@ -1,6 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, GraduationCap, Building2, Award, FileText, Briefcase, TrendingUp } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
 
 interface VideoItem {
   id: number;
@@ -276,29 +276,15 @@ const VideoCarousel: React.FC<{ showAboutLink?: boolean }> = ({ showAboutLink = 
                 className="relative w-32 h-32 md:w-40 md:h-40 rounded-2xl object-cover shadow-lg shadow-slate-900/10"
               />
             </div>
-            <span className="inline-block py-1.5 px-4 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-widest mb-4">
-              About
-            </span>
             <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
               Meet Josh Halpern
             </h2>
             <p className="text-slate-500 font-semibold mt-2 mb-6">Founder, Legal Halp</p>
-            <div className="max-w-3xl mx-auto space-y-4 text-slate-600 text-base md:text-lg leading-relaxed">
-              <p className="text-slate-900 font-semibold text-lg md:text-xl">
-                I started my career at a major corporate law firm, where I saw
-                firsthand how big firms bill their clients.
-              </p>
-              <p>
-                Every call and email went on the clock in six-minute increments,
-                so clients hesitated to reach out at all. Meanwhile, owners kept
-                calling me for everyday corporate help big firms didn't want,
-                stuck between expensive outside lawyers, doing it themselves, or
-                an in-house salary they couldn't justify. So I built a better
-                option: easy to reach, fast, powered by technology and AI, and
-                built around knowing your business. Same big-firm training,
-                without the big-firm bill.
-              </p>
-            </div>
+            <p className="max-w-2xl mx-auto text-slate-600 text-lg md:text-xl leading-relaxed">
+              I trained at a major corporate law firm, then built a better
+              option for business owners: big-firm work, one fixed monthly fee,
+              and a lawyer who knows your business.
+            </p>
             {showAboutLink && (
               <Link
                 to="/about"
@@ -327,26 +313,16 @@ const VideoCarousel: React.FC<{ showAboutLink?: boolean }> = ({ showAboutLink = 
               </p>
             </div>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 mt-12 pt-9 border-t border-slate-200 text-center">
             {[
-              { icon: GraduationCap, primary: "Cleveland-Marshall", secondary: "J.D., College of Law" },
-              { icon: Building2, primary: "Taft Stettinius & Hollister", secondary: "Former Corporate Associate" },
-              { icon: Award, primary: "Since 2017", secondary: "Practicing corporate attorney" },
-              { icon: FileText, primary: "1,000+", secondary: "Estate plans" },
-              { icon: Briefcase, primary: "500+", secondary: "Businesses protected" },
-              { icon: TrendingUp, primary: "$250M+", secondary: "Transactions closed" },
-            ].map(({ icon: Icon, primary, secondary }, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-3 bg-white border border-slate-200 hover:border-slate-300 rounded-xl px-4 py-3.5 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 ease-out"
-              >
-                <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center">
-                  <Icon className="w-5 h-5 text-blue-600" />
-                </div>
-                <div className="min-w-0">
-                  <p className="text-slate-900 font-bold text-sm leading-tight break-words">{primary}</p>
-                  <p className="text-slate-500 text-xs leading-tight mt-0.5 break-words">{secondary}</p>
-                </div>
+              { primary: "Since 2017", secondary: "Practicing corporate attorney" },
+              { primary: "Taft", secondary: "Former associate, Taft Stettinius & Hollister" },
+              { primary: "500+", secondary: "Businesses protected" },
+              { primary: "$250M+", secondary: "Transactions closed" },
+            ].map(({ primary, secondary }) => (
+              <div key={primary}>
+                <p className="text-slate-900 font-extrabold text-2xl md:text-3xl tracking-tight leading-tight">{primary}</p>
+                <p className="text-slate-600 text-sm leading-snug mt-1">{secondary}</p>
               </div>
             ))}
           </div>

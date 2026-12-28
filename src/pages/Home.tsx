@@ -358,7 +358,7 @@ const Home: React.FC = () => {
       {/* ============================================= */}
       {/* SECTION 4: About + Videos                     */}
       {/* ============================================= */}
-      <VideoCarousel />
+      <VideoCarousel showAboutLink />
 
       {/* ============================================= */}
       {/* SECTION 5: How It Works                       */}

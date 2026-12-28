@@ -164,7 +164,7 @@ const MATTER_GROUPS: MatterGroup[] = [
 const STATS = [
   { value: "$250M+", label: "Transactions closed" },
   { value: "28", label: "Entities under one GC engagement" },
-  { value: "10+", label: "Years corporate practice" },
+  { value: "Since 2017", label: "Practicing corporate attorney" },
   { value: "1", label: "Attorney on every matter" },
 ];
 

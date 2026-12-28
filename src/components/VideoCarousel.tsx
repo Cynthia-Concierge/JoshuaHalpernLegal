@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
-import { ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, GraduationCap, Building2, Award, FileText, Briefcase, TrendingUp } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX, GraduationCap, Building2, Award, FileText, Briefcase, TrendingUp } from "lucide-react";
 
 interface VideoItem {
   id: number;
@@ -196,7 +197,8 @@ const VideoCard: React.FC<{ video: VideoItem }> = ({ video }) => {
   );
 };
 
-const VideoCarousel: React.FC = () => {
+// showAboutLink is set on the homepage only, so the /lawyeroncall ad page stays focused on booking.
+const VideoCarousel: React.FC<{ showAboutLink?: boolean }> = ({ showAboutLink = false }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const credentialsScrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -297,6 +299,15 @@ const VideoCarousel: React.FC = () => {
                 without the big-firm bill.
               </p>
             </div>
+            {showAboutLink && (
+              <Link
+                to="/about"
+                className="mt-7 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-7 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors"
+              >
+                More About Josh
+                <ArrowRight className="w-5 h-5 text-blue-600" />
+              </Link>
+            )}
             <div className="mt-10">
               <p className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
                 A lawyer on your team,{" "}

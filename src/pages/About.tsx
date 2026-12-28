@@ -1,308 +1,287 @@
-import SiteFooter from "@/components/SiteFooter";
-import HeroFade from "@/components/HeroFade";
 import React from "react";
 import { Link } from "react-router-dom";
-import {
-  Scale,
-  Shield,
-  Phone,
-  ArrowRight,
-  GraduationCap,
-  Briefcase,
-  MapPin,
-  FileText,
-  Building2,
-  ScrollText,
-  Eye,
-  UserCheck,
-  Lightbulb,
-} from "lucide-react";
+import { ArrowRight, Scale } from "lucide-react";
+import SiteFooter from "@/components/SiteFooter";
 
-const About: React.FC = () => {
-  return (
-    <div className="min-h-screen bg-white">
-      {/* ============================================= */}
-      {/* HERO                                          */}
-      {/* ============================================= */}
-      <section className="relative pt-16 pb-24 lg:pt-24 lg:pb-36 overflow-hidden bg-slate-900">
-        {/* Background */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
-        <div
-          className="absolute inset-0 z-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 1px 1px, rgba(255,255,255,0.8) 1px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
-        />
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full z-0 pointer-events-none">
-          <div className="absolute -top-20 -left-20 w-[500px] h-[500px] bg-blue-500/10 rounded-full filter blur-[120px]" />
-          <div className="absolute -bottom-20 -right-20 w-[400px] h-[400px] bg-blue-400/8 rounded-full filter blur-[100px]" />
-        </div>
+const STATS = [
+  { value: "Since 2017", label: "Practicing corporate attorney" },
+  { value: "$250M+", label: "Transactions closed" },
+  { value: "500+", label: "Businesses protected" },
+  { value: "28", label: "Entities under one general counsel engagement" },
+];
 
-        <div className="container mx-auto px-4 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto flex flex-col items-center text-center space-y-8">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 text-blue-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
+const STORY = [
+  {
+    title: "I learned deals before I learned the law",
+    paragraphs: [
+      "Before law school, I worked at a car dealership. I started as a porter, washing and moving cars, and worked my way up to sales. It taught me how people negotiate, how trust gets built, and that nobody likes a surprise at the end of a deal.",
+    ],
+  },
+  {
+    title: "Then I trained at a big firm",
+    paragraphs: [
+      "I began my legal career in the corporate group of a large law firm, working on acquisitions, financings, entity structuring, and governance. I was also one of the first attorneys on the firm's expansion into a new market, representing software and technology companies.",
+      "The training was excellent, and I still use it every day. But every call and email went on the clock, so clients thought twice before reaching out. The questions they held back were often the ones that mattered most.",
+    ],
+  },
+  {
+    title: "My dad showed me a different way",
+    paragraphs: [
+      "My dad has spent more than 60 years in the insurance business. His clients come to him about everything, not just insurance, because they trust him. After the big firm, I went to work alongside him and saw what that kind of relationship looks like up close.",
+    ],
+  },
+  {
+    title: "So I built Legal Halp",
+    paragraphs: [
+      "I wanted to give business owners both: the quality of a big firm and a lawyer who actually knows them. Today I serve as outside general counsel on one fixed monthly fee, handling contracts, deals, governance, real estate, and the decisions in between. No hourly billing, and no hesitating before you ask.",
+    ],
+  },
+];
+
+const MATTERS = [
+  {
+    title: "Replaced the in-house general counsel function",
+    client: "Contact center group with about 5,000 employees and $35M in revenue",
+  },
+  {
+    title: "General counsel across 28 operating and holding entities",
+    client: "Media, publishing, and consumer products group",
+  },
+  {
+    title: "Membership interest purchase, letter of intent through closing",
+    client: "Multi-property real estate holding company",
+  },
+  {
+    title: "Cross-border option exercise and closing",
+    client: "EU subsidiary of a U.S. energy technology company",
+  },
+];
+
+const WORKING_WITH_ME = [
+  {
+    title: "You work with me",
+    text: "No junior associates and no handoffs. I learn your business once, and you never have to explain it again.",
+  },
+  {
+    title: "You know the fee first",
+    text: "One fixed monthly fee, or a flat project fee quoted before any work begins.",
+  },
+  {
+    title: "You get a straight answer",
+    text: "Plain English, a clear recommendation, and the simplest solution that solves the problem.",
+  },
+];
+
+const H2 = "text-3xl md:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-tight";
+const CRED_LABEL = "text-base font-bold text-blue-600 mb-2";
+
+const About: React.FC = () => (
+  <div className="min-h-screen bg-white text-slate-600 text-lg leading-relaxed">
+    {/* Hero */}
+    <section className="bg-slate-900 py-14 lg:py-24">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+          <div className="flex-1 space-y-7">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/10 text-blue-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
               <Scale className="w-4 h-4" />
-              About Joshua Halpern
+              About Josh Halpern
             </div>
-
-            {/* Photo */}
-            <div className="relative">
-              <div className="absolute -inset-4 bg-gradient-to-br from-blue-500/20 to-blue-400/5 rounded-3xl blur-2xl" />
-              <img
-                src="/joshua-halpern-hero.png"
-                alt="Joshua Halpern"
-                className="relative w-40 h-52 md:w-52 md:h-68 lg:w-60 lg:h-80 rounded-2xl object-cover object-top shadow-2xl shadow-black/40 border-2 border-white/10"
-              />
-            </div>
-
-            <h1 className="text-3xl md:text-4xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight font-serif max-w-3xl">
-              Big-Firm Training.{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-300">
-                A Better Way to Practice.
-              </span>
+            <h1 className="text-4xl md:text-5xl xl:text-6xl font-black text-white leading-[1.1] tracking-[-0.02em]">
+              <span className="block">Big-firm training.</span>
+              <span className="block text-blue-400">Built for business owners.</span>
             </h1>
-
-            <p className="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl">
-              I'm Josh Halpern, outside general counsel to business owners,
-              investors, and multi-entity companies.
+            <p className="text-lg md:text-xl text-slate-300 max-w-xl">
+              I'm a corporate attorney and outside general counsel to operating
+              companies, investors, and multi-entity groups. When you hire Legal
+              Halp, you hire me.
             </p>
-          </div>
-        </div>
-
-        <HeroFade to="white" />
-      </section>
-
-      {/* ============================================= */}
-      {/* THE STORY                                     */}
-      {/* ============================================= */}
-      <section className="py-16 md:py-20 bg-white">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center text-lg text-slate-600 leading-relaxed space-y-12">
-            <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                Where I Started
-              </h2>
-              <p>
-                I began my career in the corporate and transactional group at
-                Taft Stettinius &amp; Hollister, working on acquisitions,
-                financings, entity structuring, and governance. I was also one
-                of the first attorneys on the firm's expansion into Ann Arbor,
-                representing software and technology companies alongside the
-                University of Michigan and its startup incubator.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                Why I Left
-              </h2>
-              <p>
-                The work was great. The billing model wasn't. Every call and
-                email went on the clock in six-minute increments, so clients
-                thought twice before reaching out. And the owners who needed
-                steady, everyday corporate help were the ones big firms were
-                least interested in serving.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                Why I Built Legal Halp
-              </h2>
-              <p>
-                Owners were stuck choosing between expensive outside lawyers,
-                doing it themselves, or an in-house hire they couldn't justify.
-                Legal Halp is the option in between: big-firm corporate counsel
-                on a fixed monthly retainer or a flat project fee, quoted before
-                any work starts. You work with me directly, not a junior
-                associate.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-4">
-                What I Do Today
-              </h2>
-              <p>
-                I serve as outside general counsel to operating companies, real
-                estate investors, and multi-entity groups. That means contracts,
-                deals, entity structure and governance, real estate and leasing,
-                employment, and the bigger strategic questions that come with
-                growth. I'm easy to reach, I move fast, and I use technology and
-                AI to work efficiently, so you get real answers without the
-                big-firm bill.
-              </p>
-            </div>
-
-            <p className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight pt-2">
-              A lawyer on your team,{" "}
-              <span className="relative inline-block italic text-blue-600 pr-1">
-                not on your payroll.
-                <svg aria-hidden="true" className="absolute left-0 -bottom-2 md:-bottom-3 w-full h-3 md:h-4 text-blue-500 pointer-events-none" viewBox="0 0 300 20" preserveAspectRatio="none">
-                  <path d="M4 16 C 70 14, 150 10, 296 5" stroke="currentColor" strokeWidth="7" strokeLinecap="round" fill="none" opacity="0.55" />
-                  <path d="M10 17 C 90 15, 190 11, 288 7" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" opacity="0.35" />
-                </svg>
-              </span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================= */}
-      {/* CREDENTIALS                                   */}
-      {/* ============================================= */}
-      <section className="py-16 md:py-20 bg-slate-50 border-t border-slate-200">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-                Background
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                {
-                  icon: GraduationCap,
-                  text: "J.D., Cleveland-Marshall College of Law",
-                },
-                {
-                  icon: Briefcase,
-                  text: "Former Associate, Corporate & Transactional, Taft Stettinius & Hollister",
-                },
-                {
-                  icon: MapPin,
-                  text: "Licensed in Ohio. Local counsel partnered for other jurisdictions",
-                },
-                {
-                  icon: FileText,
-                  text: "M&A, entity structure, governance, real estate, contracts, IP",
-                },
-                {
-                  icon: Briefcase,
-                  text: "$250M+ in transactions closed",
-                },
-                {
-                  icon: Building2,
-                  text: "Outside GC to portfolios of up to 28 entities",
-                },
-                {
-                  icon: ScrollText,
-                  text: "In-house counsel to a large residential brokerage",
-                },
-              ].map((item, index) => (
-                <div
-                  key={index}
-                  className="flex items-start gap-4 bg-white rounded-xl p-5 border border-slate-100 shadow-sm"
-                >
-                  <div className="w-10 h-10 bg-slate-900 text-white rounded-lg flex items-center justify-center flex-shrink-0">
-                    <item.icon className="w-5 h-5" />
-                  </div>
-                  <p className="text-slate-700 font-medium text-base leading-snug pt-1.5">
-                    {item.text}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================= */}
-      {/* VALUES — How I Work                           */}
-      {/* ============================================= */}
-      <section className="py-16 md:py-20 bg-white relative overflow-hidden">
-
-        <div className="container mx-auto px-4 lg:px-8 relative z-10">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-10">
-              <h2 className="text-2xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-                How I Work
-              </h2>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
-              {[
-                {
-                  icon: Eye,
-                  title: "Radical Transparency",
-                  description:
-                    "You always know the cost and the status. I over-communicate on purpose.",
-                },
-                {
-                  icon: UserCheck,
-                  title: "No Gatekeepers",
-                  description:
-                    "You hire me, you work with me. No paralegal, no junior associate.",
-                },
-                {
-                  icon: Lightbulb,
-                  title: "Practical, Not Perfect",
-                  description:
-                    "No jargon. The simplest solution that actually solves the problem.",
-                },
-              ].map((item, index) => (
-                <div key={index} className="text-center">
-                  <div className="w-14 h-14 bg-slate-900 text-white rounded-2xl flex items-center justify-center mb-5 mx-auto shadow-lg shadow-slate-900/20">
-                    <item.icon className="w-7 h-7" />
-                  </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-slate-600 leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================= */}
-      {/* FINAL CTA                                     */}
-      {/* ============================================= */}
-      <section className="py-20 md:py-28 bg-slate-50 border-t border-slate-200">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-5xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 md:p-16 shadow-2xl relative overflow-hidden text-center">
-            <div
-              className="absolute inset-0 opacity-20"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)",
-                backgroundSize: "24px 24px",
-              }}
-            />
-
-            <div className="relative z-10">
-              <Shield className="w-12 h-12 text-blue-400 mx-auto mb-6" />
-              <h3 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-                Book a Free 15-Minute Call
-              </h3>
-              <p className="text-slate-300 text-lg md:text-xl mb-10 max-w-2xl mx-auto">
-                Let's talk about what you need. No pitch, no pressure, just a
-                conversation.
-              </p>
+            <div className="flex flex-col sm:flex-row gap-4">
               <Link
                 to="/contact"
-                className="inline-flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-4 px-10 rounded-xl shadow-[0_0_30px_rgba(59,130,246,0.3)] transform hover:-translate-y-1 transition-all text-lg"
+                className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-xl transition-colors"
               >
-                <Phone className="w-5 h-5" />
-                Schedule Your Free Call
+                Book a Consultation
+              </Link>
+              <Link
+                to="/representative-matters"
+                className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
+              >
+                See My Experience
               </Link>
             </div>
           </div>
+          <img
+            src="/joshua-halpern-hero.png"
+            alt="Josh Halpern"
+            className="w-full max-w-[280px] lg:max-w-[360px] aspect-[3/4] rounded-2xl object-cover object-top"
+          />
         </div>
-      </section>
+      </div>
+    </section>
 
-      {/* ============================================= */}
-      {/* FOOTER                                        */}
-      {/* ============================================= */}
-      <SiteFooter tagline={<>Mergers &amp; Acquisitions &bull; Outside General Counsel &bull; Entity Structuring &bull; Governance &bull; Commercial Real Estate &bull; Contracts &bull; IP</>} />
-    </div>
-  );
-};
+    {/* Facts */}
+    <section className="py-10 border-b border-slate-200">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-7">
+          {STATS.map((s) => (
+            <div key={s.label}>
+              <p className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight leading-tight">{s.value}</p>
+              <p className="text-sm text-slate-600 mt-1 leading-snug">{s.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Story */}
+    <section className="py-16 md:py-24">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="max-w-3xl mx-auto space-y-11">
+          <h2 className={H2}>My story</h2>
+          {STORY.map((part) => (
+            <div key={part.title} className="space-y-3">
+              <h3 className="text-xl md:text-2xl font-bold text-slate-900 leading-snug">{part.title}</h3>
+              {part.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          ))}
+          <p className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+            A lawyer on your team,{" "}
+            <span className="italic text-blue-600">not on your payroll.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    {/* Work */}
+    <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-16">
+          <div>
+            <h2 className={H2}>Work I've handled</h2>
+            <p className="mt-4">A few examples, with client names withheld.</p>
+            <Link
+              to="/representative-matters"
+              className="inline-flex items-center gap-2 py-3 mt-2 font-bold text-blue-600 hover:text-blue-700"
+            >
+              See more of my experience
+              <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
+          <div className="lg:col-span-2 border-t border-slate-300">
+            {MATTERS.map((m) => (
+              <div key={m.title} className="py-5 border-b border-slate-300">
+                <p className="font-bold text-slate-900 leading-snug">{m.title}</p>
+                <p className="text-base mt-1 leading-snug">{m.client}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Credentials */}
+    <section className="py-16 md:py-24 border-t border-slate-200">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <h2 className={`${H2} mb-8`}>Credentials</h2>
+          <div className="grid md:grid-cols-2 gap-x-16 gap-y-9">
+            <div>
+              <h3 className={CRED_LABEL}>Current roles</h3>
+              <p className="font-semibold text-slate-900">Founder and Managing Attorney, Legal Halp</p>
+              <p className="font-semibold text-slate-900 mt-1.5">
+                In-house counsel to a large metropolitan residential real estate brokerage
+              </p>
+            </div>
+            <div>
+              <h3 className={CRED_LABEL}>Big-firm experience</h3>
+              <p className="font-semibold text-slate-900">Taft Stettinius &amp; Hollister LLP</p>
+              <p className="text-base">
+                Associate, Corporate Transactional Group. Early member of the firm's
+                Ann Arbor expansion, working with technology companies alongside the
+                University of Michigan and its incubator program.
+              </p>
+            </div>
+            <div>
+              <h3 className={CRED_LABEL}>Education</h3>
+              <p className="font-semibold text-slate-900">J.D., Cleveland-Marshall College of Law</p>
+              <p className="text-base mb-2.5">Cleveland State University</p>
+              <p className="font-semibold text-slate-900">B.A., Miami University</p>
+              <p className="text-base">Oxford, Ohio</p>
+            </div>
+            <div>
+              <h3 className={CRED_LABEL}>Bar admission</h3>
+              <p className="font-semibold text-slate-900">Licensed in Ohio</p>
+              <p className="text-base">
+                Work involving another state's law is handled only as that state's
+                rules permit, which may include coordinating with local counsel.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Working with me */}
+    <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="max-w-6xl mx-auto">
+          <h2 className={`${H2} mb-8`}>What it's like to work with me</h2>
+          <div className="grid md:grid-cols-3 gap-8 lg:gap-12">
+            {WORKING_WITH_ME.map((item) => (
+              <div key={item.title}>
+                <h3 className="text-xl font-bold text-slate-900 mb-2">{item.title}</h3>
+                <p>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* Personal */}
+    <section className="py-16 md:py-24 border-t border-slate-200">
+      <div className="container mx-auto px-4 lg:px-8">
+        <div className="max-w-4xl mx-auto flex flex-col md:flex-row md:items-center gap-8 md:gap-14">
+          <img
+            src="/josh-halpern-headshot.png"
+            alt="Josh Halpern smiling"
+            className="w-52 h-52 rounded-2xl object-cover flex-shrink-0"
+          />
+          <div>
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">Outside the office</h2>
+            <p>
+              I'm from Cleveland, and I still spend plenty of time there with
+              family. When I'm not working, I'm usually with my wife and our
+              Cavapoo, Louie, or looking for an excuse to go skiing.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* CTA */}
+    <section className="py-16 md:py-24 bg-slate-900 text-center">
+      <div className="container mx-auto px-4 lg:px-8">
+        <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight leading-tight mb-4">
+          Now tell me about your business.
+        </h2>
+        <p className="text-slate-300 max-w-xl mx-auto mb-8">
+          We'll talk through what you do, what you need covered, and whether
+          we're a good fit.
+        </p>
+        <Link
+          to="/contact"
+          className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl transition-colors"
+        >
+          Book a Consultation
+        </Link>
+      </div>
+    </section>
+
+    <SiteFooter tagline={<>Outside General Counsel &bull; Deals &amp; Transactions &bull; Governance &bull; Contracts &bull; Real Estate &bull; Estate Planning</>} />
+  </div>
+);
 
 export default About;

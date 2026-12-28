@@ -148,7 +148,7 @@ const About: React.FC = () => (
           ))}
           <p className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
             A lawyer on your team,{" "}
-            <span className="italic text-blue-600">not on your payroll.</span>
+            <span className="italic text-blue-600">without the full-time salary.</span>
           </p>
         </div>
       </div>

@@ -197,8 +197,9 @@ const VideoCard: React.FC<{ video: VideoItem }> = ({ video }) => {
   );
 };
 
-// showAboutLink is set on the homepage only, so the /lawyeroncall ad page stays focused on booking.
-const VideoCarousel: React.FC<{ showAboutLink?: boolean }> = ({ showAboutLink = false }) => {
+// The homepage gets the About link and its own slogan. The /lawyeroncall ad page has no
+// About link (keeps visitors on booking) and keeps "not on your payroll" to match the ad.
+const VideoCarousel: React.FC<{ isHomepage?: boolean }> = ({ isHomepage = false }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const credentialsScrollRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -285,7 +286,7 @@ const VideoCarousel: React.FC<{ showAboutLink?: boolean }> = ({ showAboutLink = 
               option for business owners: big-firm work, one fixed monthly fee,
               and a lawyer who knows your business.
             </p>
-            {showAboutLink && (
+            {isHomepage && (
               <Link
                 to="/about"
                 className="mt-7 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-7 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors"
@@ -295,10 +296,10 @@ const VideoCarousel: React.FC<{ showAboutLink?: boolean }> = ({ showAboutLink = 
               </Link>
             )}
             <div className="mt-10">
-              <p className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              <p className={`${isHomepage ? "text-2xl sm:text-3xl" : "text-3xl"} md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight`}>
                 A lawyer on your team,{" "}
                 <span className="relative inline-block italic text-blue-600 pr-1">
-                  not on your payroll.
+                  {isHomepage ? "without the full-time salary." : "not on your payroll."}
                   {/* Hand-drawn marker underline, slightly rising left to right */}
                   <svg
                     aria-hidden="true"

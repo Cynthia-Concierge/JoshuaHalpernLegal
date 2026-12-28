@@ -64,7 +64,7 @@ const Home: React.FC = () => {
               </div>
 
               <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-white leading-[1.15] tracking-[-0.02em]">
-                <span className="block bg-gradient-to-r from-white via-white to-slate-100 bg-clip-text text-transparent">
+                <span className="block pb-[0.12em] -mb-[0.12em] bg-gradient-to-r from-white via-white to-slate-100 bg-clip-text text-transparent">
                   Big-Firm Corporate Counsel.
                 </span>
                 <span className="block mt-2 text-blue-400">
@@ -358,7 +358,7 @@ const Home: React.FC = () => {
       {/* ============================================= */}
       {/* SECTION 4: About + Videos                     */}
       {/* ============================================= */}
-      <VideoCarousel showAboutLink />
+      <VideoCarousel isHomepage />
 
       {/* ============================================= */}
       {/* SECTION 5: How It Works                       */}

@@ -25,7 +25,7 @@ const PAGE_META: Record<string, PageMeta> = {
   "/representative-matters": {
     title: "Experience | Legal Halp",
     description:
-      "Anonymized corporate and transactional matters: M&A and exits, outside general counsel engagements, entity restructuring, commercial real estate, governance and IP.",
+      "Corporate and transactional experience: M&A and exits, outside general counsel, entity structuring, commercial real estate, governance and IP.",
   },
   "/services": {
     title: "One-Time Projects, Fixed Fees | Legal Halp",

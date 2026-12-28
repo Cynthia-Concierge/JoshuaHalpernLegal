@@ -4,8 +4,6 @@ import React from "react";
 import { Link } from "react-router-dom";
 import {
   Scale,
-  Shield,
-  Phone,
   ArrowRight,
   Handshake,
   Building2,
@@ -13,151 +11,51 @@ import {
   Landmark,
   Layers,
   Copyright,
-  Lock,
 } from "lucide-react";
 
-/* -------------------------------------------------- */
-/* Data                                               */
-/* -------------------------------------------------- */
-
-interface Matter {
-  title: string;
-  client: string;
-}
-
-interface MatterGroup {
+interface PracticeArea {
   id: string;
   icon: React.FC<{ className?: string }>;
   label: string;
-  matters: Matter[];
+  summary: string;
 }
 
-const MATTER_GROUPS: MatterGroup[] = [
+const AREAS: PracticeArea[] = [
   {
     id: "ma",
     icon: Handshake,
     label: "Mergers, Acquisitions & Exits",
-    matters: [
-      {
-        title: "Membership interest purchase, LOI through closing",
-        client: "Multi-property real estate holding company",
-      },
-      {
-        title: "Buy-side acquisition of a competing operator",
-        client: "Vending and automated amenities, two Pacific NW markets",
-      },
-      {
-        title: "Cross-border option exercise and closing",
-        client: "EU subsidiary of a U.S. energy technology company",
-      },
-      {
-        title: "50/50 partner buyout of a deadlocked LLC",
-        client: "Pacific Northwest glass and glazing contractor",
-      },
-      {
-        title: "Co-ownership unwind and property disposition",
-        client: "Multi-generational funeral home, New Jersey",
-      },
-    ],
+    summary: "Business purchases and sales, equity deals, and partner buyouts, from letter of intent through closing.",
   },
   {
     id: "gc",
     icon: Briefcase,
     label: "Outside General Counsel",
-    matters: [
-      {
-        title: "Fractional GC across 28 operating and holding entities",
-        client: "Media, publishing, OTT and consumer products group, ~75 staff",
-      },
-      {
-        title: "Replaced the in-house general counsel function",
-        client: "BPO and contact center group, ~5,000 employees, ~$35M revenue",
-      },
-      {
-        title: "Retained in-house counsel",
-        client: "Large metropolitan residential real estate brokerage",
-      },
-      {
-        title: "Single counsel relationship across affiliated ventures",
-        client: "Mid-Atlantic services provider plus energy and advisory arms",
-      },
-    ],
+    summary: "Ongoing counsel for operating companies and multi-entity groups, including replacing an in-house role.",
   },
   {
     id: "structuring",
     icon: Layers,
-    label: "Entity Structuring & Restructuring",
-    matters: [
-      {
-        title: "ROBS unwind, valuation and S-corp restructuring",
-        client: "Owner-operated services business",
-      },
-      {
-        title: "Entity and titling reconciliation across six states",
-        client: "Private real estate holder, multi-state portfolio",
-      },
-      {
-        title: "Two-tier holding structure and governance build-out",
-        client: "Consulting corporation and affiliated investment holdco",
-      },
-      {
-        title: "Articles correction and downstream title conformance",
-        client: "Single-asset real estate LLC",
-      },
-    ],
+    label: "Entity Structuring",
+    summary: "Holding companies, restructurings, and cleanup across multiple entities and states.",
   },
   {
     id: "cre",
     icon: Building2,
-    label: "Commercial & Investment Real Estate",
-    matters: [
-      {
-        title: "Point-of-sale escrow release and contractor dispute",
-        client: "Seller and repair contractor, suburban Ohio transaction",
-      },
-      {
-        title: "Entity and liability review of a five-building portfolio",
-        client: "California multifamily investor, roughly $15M",
-      },
-      {
-        title: "Ongoing lease negotiation across an expanding footprint",
-        client: "Multi-location flooring and retail operator",
-      },
-    ],
+    label: "Commercial Real Estate",
+    summary: "Holding structures, leases, and portfolio reviews for investors and operators.",
   },
   {
     id: "governance",
     icon: Landmark,
-    label: "Governance, Equity & Investors",
-    matters: [
-      {
-        title: "Operating agreement restatement and buy-sell mechanism",
-        client: "Multi-office brokerage with several member-owners",
-      },
-      {
-        title: "Member exit against a mandatory arbitration clause",
-        client: "Multi-entity healthcare services group",
-      },
-      {
-        title: "Equity incentive plan, founder vesting and IP assignment",
-        client: "Investor-backed operating company",
-      },
-    ],
+    label: "Governance & Equity",
+    summary: "Operating agreements, buy-sell terms, member exits, and equity incentive plans.",
   },
   {
     id: "ip",
     icon: Copyright,
-    label: "Intellectual Property & Brand",
-    matters: [
-      {
-        title: "Trademark prosecution through office action response",
-        client: "Design and apparel brand",
-      },
-      {
-        title: "Inbound and outbound licensing and distribution terms",
-        client: "Consumer products and media group",
-      },
-    ],
+    label: "IP & Brand",
+    summary: "Trademarks, licensing, and distribution agreements.",
   },
 ];
 
@@ -168,16 +66,10 @@ const STATS = [
   { value: "1", label: "Attorney on every matter" },
 ];
 
-/* -------------------------------------------------- */
-/* Page                                               */
-/* -------------------------------------------------- */
-
 const RepresentativeMatters: React.FC = () => {
   return (
     <div className="min-h-screen bg-white">
-      {/* ============================================= */}
-      {/* HERO                                          */}
-      {/* ============================================= */}
+      {/* Hero */}
       <section className="relative pt-16 pb-36 lg:pt-20 lg:pb-52 overflow-hidden bg-slate-900">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
         <div
@@ -198,13 +90,11 @@ const RepresentativeMatters: React.FC = () => {
               <Scale className="w-4 h-4" />
               Experience
             </div>
-
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white leading-[1.15] tracking-[-0.02em]">
-              The Work, Not the Brochure.
+              The Work I Handle.
             </h1>
-
             <p className="text-lg md:text-xl text-slate-300 leading-relaxed">
-              Client names withheld. Structure and scale as handled.
+              Deals, structure, and day-to-day counsel for business owners and investors.
             </p>
           </div>
         </div>
@@ -212,129 +102,73 @@ const RepresentativeMatters: React.FC = () => {
         <HeroFade to="white" />
       </section>
 
-      {/* ============================================= */}
-      {/* STATS                                         */}
-      {/* ============================================= */}
-      <section className="py-10 md:py-14 bg-white border-b border-slate-200">
+      {/* Stats */}
+      <section className="pt-4 pb-10 md:pb-12 bg-white">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {STATS.map((stat, i) => (
-              <div key={i} className="text-center">
-                <p className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
-                  {stat.value}
-                </p>
-                <p className="text-sm text-slate-500 mt-1 leading-snug">
-                  {stat.label}
-                </p>
+            {STATS.map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="text-2xl md:text-4xl font-black text-slate-900 tracking-tight">{stat.value}</p>
+                <p className="text-sm text-slate-600 mt-1 leading-snug">{stat.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ============================================= */}
-      {/* MATTER GROUPS                                 */}
-      {/* ============================================= */}
-      <section className="py-14 md:py-20 bg-white">
+      {/* Types of work */}
+      <section className="py-12 md:py-16 bg-slate-50 border-t border-slate-200">
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-4xl mx-auto space-y-12">
-            {MATTER_GROUPS.map((group) => {
-              const Icon = group.icon;
-              return (
-                <div key={group.id} id={group.id}>
-                  <div className="flex items-center gap-3 mb-5">
-                    <div className="w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center flex-shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h2 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight">
-                      {group.label}
-                    </h2>
+          <div className="max-w-5xl mx-auto">
+            <div className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
+              {AREAS.map(({ id, icon: Icon, label, summary }) => (
+                <div key={id} id={id} className="flex items-start gap-4">
+                  <div className="w-10 h-10 bg-slate-900 text-white rounded-xl flex items-center justify-center flex-shrink-0">
+                    <Icon className="w-5 h-5" />
                   </div>
-
-                  <div className="border-t border-slate-200">
-                    {group.matters.map((matter, mi) => (
-                      <div
-                        key={mi}
-                        className="py-4 border-b border-slate-200 md:flex md:items-baseline md:gap-6"
-                      >
-                        <p className="font-semibold text-slate-900 leading-snug md:flex-1">
-                          {matter.title}
-                        </p>
-                        <p className="text-sm text-slate-500 leading-snug mt-1 md:mt-0 md:w-[46%] md:flex-shrink-0">
-                          {matter.client}
-                        </p>
-                      </div>
-                    ))}
+                  <div>
+                    <h2 className="text-lg md:text-xl font-bold text-slate-900 tracking-tight leading-snug">{label}</h2>
+                    <p className="text-slate-600 leading-relaxed mt-1">{summary}</p>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================= */}
-      {/* CONFIDENTIALITY NOTE                          */}
-      {/* ============================================= */}
-      <section className="pb-14 bg-white">
-        <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-4xl mx-auto flex items-start gap-3 text-slate-500 text-sm leading-relaxed">
-            <Lock className="w-4 h-4 flex-shrink-0 mt-0.5" />
-            <p>
-              Matters are described by structure and industry only. Prior
-              results do not guarantee a similar outcome. Litigation is referred
-              to trial counsel.
+              ))}
+            </div>
+            <p className="mt-10 pt-8 border-t border-slate-200 text-slate-600 leading-relaxed">
+              <span className="font-semibold text-slate-900">Industries include</span> real estate,
+              media and consumer products, contact centers, healthcare services, energy technology,
+              construction trades, and retail.
+            </p>
+            <p className="mt-4 text-sm text-slate-500 leading-relaxed">
+              Prior results do not guarantee a similar outcome. Litigation is referred to trial counsel.
             </p>
           </div>
         </div>
       </section>
 
-      {/* ============================================= */}
-      {/* FINAL CTA                                     */}
-      {/* ============================================= */}
-      <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+      {/* CTA */}
+      <section className="py-14 md:py-20 bg-slate-900 text-center">
         <div className="container mx-auto px-4 lg:px-8">
-          <div className="max-w-5xl mx-auto bg-gradient-to-br from-slate-900 to-slate-800 rounded-3xl p-8 md:p-14 shadow-2xl relative overflow-hidden text-center">
-            <div
-              className="absolute inset-0 opacity-20"
-              style={{
-                backgroundImage:
-                  "radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)",
-                backgroundSize: "24px 24px",
-              }}
-            />
-            <div className="relative z-10">
-              <Shield className="w-10 h-10 text-blue-400 mx-auto mb-5" />
-              <h3 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">
-                Have a deal or a structure to work through?
-              </h3>
-              <p className="text-slate-300 text-lg mb-8 max-w-xl mx-auto">
-                Scoped on the call. Priced before any work begins.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2 bg-blue-500 hover:bg-blue-400 text-white font-bold py-4 px-10 rounded-xl shadow-[0_0_30px_rgba(59,130,246,0.3)] transform hover:-translate-y-1 transition-all text-lg"
-                >
-                  <Phone className="w-5 h-5" />
-                  Schedule a Call
-                </Link>
-                <Link
-                  to="/outside-general-counsel"
-                  className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-sm text-white font-bold py-4 px-8 rounded-xl border border-white/20 hover:border-white/30 transform hover:-translate-y-1 transition-all text-lg"
-                >
-                  Outside General Counsel
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-              </div>
-            </div>
+          <h2 className="text-2xl md:text-4xl font-bold text-white mb-7 leading-tight">
+            Have a deal or a structure to work through?
+          </h2>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              to="/contact"
+              className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl transition-colors text-lg"
+            >
+              Book a Consultation
+            </Link>
+            <Link
+              to="/outside-general-counsel"
+              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors text-lg"
+            >
+              Outside General Counsel
+              <ArrowRight className="w-5 h-5" />
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* ============================================= */}
-      {/* FOOTER                                        */}
-      {/* ============================================= */}
       <SiteFooter tagline={<>Mergers &amp; Acquisitions &bull; Outside General Counsel &bull; Entity Structuring &bull; Governance &bull; Commercial Real Estate &bull; Contracts &bull; IP</>} />
     </div>
   );

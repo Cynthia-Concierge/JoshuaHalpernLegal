@@ -165,7 +165,7 @@ const About: React.FC = () => (
               to="/representative-matters"
               className="inline-flex items-center gap-2 py-3 mt-2 font-bold text-blue-600 hover:text-blue-700"
             >
-              See more of my experience
+              See the types of work I handle
               <ArrowRight className="w-5 h-5" />
             </Link>
           </div>

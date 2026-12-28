@@ -149,7 +149,7 @@ const Home: React.FC = () => {
                 />
               </div>
               {/* Floating badge, mobile version */}
-              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-white rounded-xl shadow-lg shadow-black/10 hover:shadow-xl hover:shadow-black/15 transition-all duration-300 ease-out cursor-default px-4 py-3 flex items-center gap-3">
+              <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-max whitespace-nowrap bg-white rounded-xl shadow-lg shadow-black/10 hover:shadow-xl hover:shadow-black/15 transition-all duration-300 ease-out cursor-default px-4 py-3 flex items-center gap-3">
                 <div className="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
                   <Shield className="w-5 h-5 text-white" />
                 </div>

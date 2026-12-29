@@ -12,10 +12,10 @@ interface VideoItem {
 
 const VIDEOS: VideoItem[] = [
   { id: 1, src: "/videos/1.mp4", poster: "/videos/1.jpg", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
-  { id: 2, src: "/videos/3.mp4", poster: "", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
-  { id: 3, src: "/videos/2.mp4", poster: "", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
-  { id: 4, src: "/videos/5.mp4", poster: "", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
-  { id: 5, src: "/videos/6.mp4", poster: "", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
+  { id: 2, src: "/videos/3.mp4", poster: "/videos/3.jpg", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
+  { id: 3, src: "/videos/2.mp4", poster: "/videos/2.jpg", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
+  { id: 4, src: "/videos/5.mp4", poster: "/videos/5.jpg", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
+  { id: 5, src: "/videos/6.mp4", poster: "/videos/6.jpg", title: "", instagramUrl: "https://www.instagram.com/legalhalp/" },
 ];
 
 const VideoCard: React.FC<{ video: VideoItem }> = ({ video }) => {
@@ -117,12 +117,12 @@ const VideoCard: React.FC<{ video: VideoItem }> = ({ video }) => {
       >
         <video
           ref={videoRef}
-          poster={video.poster}
+          poster={video.poster || undefined}
           className="absolute inset-0 w-full h-full object-cover"
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="none"
           x-webkit-airplay="allow"
         />
 

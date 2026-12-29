@@ -1,6 +1,15 @@
 {
   "redirects": [
-    { "source": "/lawyer-on-call", "destination": "/outside-general-counsel", "permanent": true }
+    { "source": "/lawyer-on-call", "destination": "/outside-general-counsel", "permanent": true },
+    { "source": "/product-page/estate-planning-unmarried", "destination": "/services/estate-planning", "permanent": true },
+    { "source": "/product-page/basic-contract-drafting-or-review-package", "destination": "/services/contract-drafting", "permanent": true },
+    { "source": "/product-page/basic-llc-formation-package", "destination": "/services/llc-formation", "permanent": true },
+    { "source": "/product-page/advanced-llc-formation-package", "destination": "/services/llc-formation", "permanent": true },
+    { "source": "/product-page/website-compliance-package", "destination": "/services/website-compliance", "permanent": true },
+    { "source": "/product-page/:slug", "destination": "/services", "permanent": true },
+    { "source": "/faqs", "destination": "/faq", "permanent": true },
+    { "source": "/refund-polic", "destination": "/payment-policy", "permanent": true },
+    { "source": "/refund-policy", "destination": "/payment-policy", "permanent": true }
   ],
   "rewrites": [
     { "source": "/((?!api/).*)", "destination": "/index.html" }

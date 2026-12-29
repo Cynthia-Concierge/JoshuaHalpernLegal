@@ -21,7 +21,7 @@ interface ContactModalProps {
 const REVENUE_OPTIONS = ["Under $250K", "$250K to $1M", "$1M to $5M", "$5M+"];
 
 const LABEL = "block text-[11px] font-semibold text-slate-500 mb-1.5 uppercase tracking-widest";
-const INPUT = "w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/5 outline-none transition-all bg-white text-slate-900 text-[16px] placeholder:text-slate-300";
+const INPUT = "w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-slate-900 focus:ring-2 focus:ring-slate-900/5 outline-none transition-all bg-white text-slate-900 text-[16px] placeholder:text-slate-300 touch-manipulation";
 
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -146,7 +146,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center px-2 py-3 sm:px-4 sm:py-6 bg-black/60 overflow-y-auto overscroll-contain"
+      className="fixed inset-0 z-[100] flex items-start sm:items-center justify-center px-2 pt-3 pb-10 sm:px-4 sm:py-6 bg-black/60 overflow-y-auto overscroll-contain touch-manipulation"
       onClick={handleBackdropClick}
       style={{
         minHeight: '100dvh',
@@ -154,7 +154,7 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
       }}
     >
       <div
-        className="relative w-full max-w-[390px] sm:max-w-[420px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] overflow-x-hidden my-auto"
+        className="relative w-full max-w-[390px] sm:max-w-[420px] bg-white rounded-2xl sm:rounded-3xl shadow-[0_25px_60px_-12px_rgba(0,0,0,0.25)] overflow-x-hidden"
         style={{
           paddingTop: 'env(safe-area-inset-top)',
           paddingBottom: 'env(safe-area-inset-bottom)',
@@ -185,14 +185,16 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
           <form className="space-y-3.5 sm:space-y-4" onSubmit={handleSubmit}>
             {/* Annual revenue FIRST so mobile users tap before iOS keyboard opens */}
             <div id="lh-revenue-group" className="group">
-              <label className={LABEL}>Company Annual Revenue</label>
+              <label className={LABEL}>
+                1. Company Annual Revenue <span className="text-blue-600">*</span>
+              </label>
               <div className="grid grid-cols-2 gap-2">
                 {REVENUE_OPTIONS.map((option) => (
                   <button
                     key={option}
                     type="button"
                     onClick={() => { setRevenue(option); setRevenueError(""); }}
-                    className={`py-2.5 px-3 rounded-xl border text-[14px] font-semibold transition-all ${
+                    className={`py-2.5 px-3 rounded-xl border text-[14px] font-semibold transition-all touch-manipulation ${
                       revenue === option
                         ? "border-slate-900 bg-slate-900 text-white"
                         : revenueError
@@ -246,10 +248,24 @@ const ContactModal: React.FC<ContactModalProps> = ({ isOpen, onClose, onSubmit }
                 type="tel"
                 name="phone"
                 autoComplete="tel"
-                inputMode="numeric"
+                inputMode="tel"
                 required
                 value={phone}
-                onChange={(e) => { setPhone(formatUsPhoneAsYouType(e.target.value)); setPhoneError(""); }}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  // Let users delete/edit freely on iOS without cursor-jump; auto-format full autofill/paste
+                  const digits = val.replace(/[^\d]/g, '');
+                  if (digits.length >= 10 && val.length > phone.length + 1) {
+                    setPhone(formatUsPhoneAsYouType(val));
+                  } else {
+                    setPhone(val);
+                  }
+                  setPhoneError("");
+                }}
+                onBlur={(e) => {
+                  const formatted = formatUsPhoneAsYouType(e.target.value);
+                  if (formatted) setPhone(formatted);
+                }}
                 placeholder="(555) 123-4567"
                 className={`${INPUT} ${phoneError ? "border-red-400 focus:border-red-400" : ""}`}
               />

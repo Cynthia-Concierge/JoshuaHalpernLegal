@@ -23,7 +23,7 @@ import {
   Building2,
   Handshake,
   Landmark,
-  ArrowRight,
+  ArrowRight, Play,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
@@ -45,6 +45,7 @@ const DOT_PATTERN = {
 
 const Index = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [heroVideoStarted, setHeroVideoStarted] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(null);
   const [showMiniPlayer, setShowMiniPlayer] = useState(false);
   const [miniDismissed, setMiniDismissed] = useState(false);
@@ -281,7 +282,7 @@ const Index = () => {
       </nav>
 
       {/* ── Hero ── */}
-      <section className="relative pt-28 pb-36 lg:pt-36 lg:pb-52 overflow-hidden bg-slate-900">
+      <section className="relative pt-20 pb-24 sm:pt-24 sm:pb-32 lg:pt-32 lg:pb-48 overflow-hidden bg-slate-900">
         <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 z-0" />
         <div className="absolute inset-0 z-0 opacity-[0.04]" style={DOT_PATTERN} />
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full z-0 pointer-events-none">
@@ -290,18 +291,18 @@ const Index = () => {
         </div>
 
         <div className="container mx-auto px-4 lg:px-8 relative z-10 text-center">
-          <div className="max-w-4xl mx-auto space-y-8">
+          <div className="max-w-4xl mx-auto space-y-4 sm:space-y-7">
             <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 text-blue-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
               <Scale className="w-4 h-4" />
               Joshua Halpern, Esq.
             </div>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-white leading-[1.15] tracking-[-0.02em]">
+            <h1 className="text-[32px] sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.12] tracking-[-0.02em]">
               <span className="block">Your Company's General Counsel.</span>
               <span className="block mt-2 text-blue-400">Without the $250K Salary.</span>
             </h1>
 
-            <p className="fade-in-up text-lg md:text-2xl text-slate-300 leading-relaxed max-w-2xl mx-auto font-medium" style={{ animationDelay: "0.15s" }}>
+            <p className="fade-in-up text-base sm:text-xl md:text-2xl text-slate-300 leading-snug sm:leading-relaxed max-w-2xl mx-auto font-medium" style={{ animationDelay: "0.15s" }}>
               <span className="text-white font-bold">Your company's own lawyer</span> on{" "}
               <span className="relative inline-block text-white font-bold whitespace-nowrap">
                 one fixed monthly fee.
@@ -349,23 +350,47 @@ const Index = () => {
             </div>
 
             {/* Video Embed */}
-            <div className="w-full max-w-3xl mx-auto pt-2" ref={videoContainerRef}>
-              <p className="text-slate-400 text-xs font-bold uppercase tracking-[0.15em] mb-3">
-                Watch: How It Works (4 min)
+            <div className="w-full max-w-3xl mx-auto pt-1 sm:pt-2" ref={videoContainerRef}>
+              <p className="text-blue-300 text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] mb-2">
+                Watch: How Legal Halp Works (4 min)
               </p>
-              <div className="aspect-video bg-slate-950 rounded-2xl shadow-2xl shadow-black/40 border-2 border-white/10 overflow-hidden">
+              <div className="relative aspect-video bg-slate-950 rounded-2xl shadow-2xl shadow-black/40 border-2 border-white/15 overflow-hidden">
                 <video
                   ref={videoRef}
                   className="w-full h-full object-cover"
-                  controls
+                  controls={heroVideoStarted}
                   playsInline
                   preload="none"
                   poster="/videos/lawyer-on-call-poster.jpg"
-                  onPlay={() => trackEvent("hero_video_play", { page: "/lawyeroncall", player: "main" })}
+                  onPlay={() => {
+                    setHeroVideoStarted(true);
+                    trackEvent("hero_video_play", { page: "/lawyeroncall", player: "main" });
+                  }}
                 >
                   <source src="/videos/lawyer-on-call.mp4" type="video/mp4" />
                   Your browser does not support the video tag.
                 </video>
+                {!heroVideoStarted && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setHeroVideoStarted(true);
+                      const v = videoRef.current;
+                      if (v) {
+                        v.play().catch(() => {});
+                      }
+                    }}
+                    aria-label="Play overview video"
+                    className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-slate-950/35 hover:bg-slate-950/25 transition-colors cursor-pointer group touch-manipulation"
+                  >
+                    <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-blue-500 group-hover:bg-blue-400 text-white shadow-xl shadow-blue-500/40 flex items-center justify-center transform group-hover:scale-105 transition-transform">
+                      <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-white ml-1" />
+                    </span>
+                    <span className="px-3.5 py-1.5 rounded-full bg-slate-950/80 border border-white/15 text-white text-xs sm:text-sm font-semibold backdrop-blur-sm">
+                      Tap to watch how it works · 4 min
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
 

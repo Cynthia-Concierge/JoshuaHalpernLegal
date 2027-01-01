@@ -1,7 +1,6 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ChevronLeft, ChevronRight, Play, Pause, Volume2, VolumeX } from "lucide-react";
-import InstagramReelCard, { INSTAGRAM_REELS } from "@/components/InstagramReelCard";
 
 interface VideoItem {
   id: number;
@@ -379,9 +378,6 @@ const VideoCarousel: React.FC<{ isHomepage?: boolean }> = ({ isHomepage = false 
             ref={scrollRef}
             className="flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 -mx-4 px-4 no-scrollbar"
           >
-            {INSTAGRAM_REELS.map((reel) => (
-              <InstagramReelCard key={reel.code} reel={reel} />
-            ))}
             {VIDEOS.map((video) => (
               <VideoCard key={video.id} video={video} />
             ))}

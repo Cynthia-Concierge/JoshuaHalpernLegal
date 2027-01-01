@@ -29,7 +29,6 @@ import {
   ChevronUp,
   DollarSign,
   Phone,
-  Scale,
   Star,
   UserCheck,
   FileText,
@@ -292,68 +291,35 @@ const Index = () => {
 
         <div className="container mx-auto px-4 lg:px-8 relative z-10 text-center">
           <div className="max-w-4xl mx-auto space-y-4 sm:space-y-7">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/10 text-blue-300 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-              <Scale className="w-4 h-4" />
-              Joshua Halpern, Esq.
-            </div>
-
             <h1 className="text-[32px] sm:text-5xl md:text-6xl lg:text-7xl font-black text-white leading-[1.12] tracking-[-0.02em]">
               <span className="block">Your Company's General Counsel.</span>
               <span className="block mt-2 text-blue-400">Without the $250K Salary.</span>
             </h1>
 
             <p className="fade-in-up text-base sm:text-xl md:text-2xl text-slate-300 leading-snug sm:leading-relaxed max-w-2xl mx-auto font-medium" style={{ animationDelay: "0.15s" }}>
-              <span className="text-white font-bold">Your company's own lawyer</span> on{" "}
+              Contracts, deals, and everyday legal work on{" "}
               <span className="relative inline-block text-white font-bold whitespace-nowrap">
                 one fixed monthly fee.
                 <svg aria-hidden="true" className="marker-draw absolute left-0 -bottom-1.5 md:-bottom-2 w-full h-2.5 md:h-3 text-blue-400 pointer-events-none" viewBox="0 0 300 20" preserveAspectRatio="none">
                   <path d="M4 15 C 70 13, 150 10, 296 6" stroke="currentColor" strokeWidth="7" strokeLinecap="round" fill="none" opacity="0.7" />
                 </svg>
               </span>
-              {" "}Contracts, deals, and everyday legal questions, without hourly billing.
             </p>
 
-            {/* Trust Bar (mobile): one compact line of small checkmarks */}
-            <div className="sm:hidden flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[13px] font-semibold text-slate-200">
-              {["Big-Firm Experience", "No Hourly Billing", "Month-to-Month"].map((item, i) => (
-                <span key={i} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-400 flex-shrink-0" />
-                  {item}
-                </span>
-              ))}
-            </div>
-
-            {/* Trust Bar (tablet/desktop): full pills */}
-            <div className="hidden sm:flex sm:items-center sm:flex-row sm:flex-wrap sm:justify-center gap-2.5">
-              {[
-                "Big-Firm M&A and Corporate Experience",
-                "No Hourly Billing, No Surprise Invoices",
-                "Month-to-Month, No Long-Term Contract",
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="fade-in-up group relative overflow-hidden flex items-center gap-2.5 bg-white/[0.12] hover:bg-white/[0.18] backdrop-blur-sm border border-white/25 hover:border-blue-400/60 text-white text-sm md:text-base font-semibold px-4 py-3 sm:py-2.5 rounded-2xl sm:rounded-full shadow-sm hover:shadow-lg hover:shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 ease-out cursor-default max-w-full"
-                  style={{ animationDelay: `${0.35 + i * 0.12}s` }}
-                >
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
-                  <CheckCircle2 className="relative w-[18px] h-[18px] md:w-5 md:h-5 text-blue-400 flex-shrink-0 transition-transform duration-300 group-hover:scale-110 group-hover:text-blue-300" />
-                  <span className="relative leading-snug">{item}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col items-center gap-3">
+            <div className="flex flex-col items-center gap-4 sm:gap-5 pt-2">
               <PrimaryButton />
-              <p className="text-slate-400 text-sm">
-                15-minute call. For businesses that need ongoing legal support.
-              </p>
+              <div className="flex flex-wrap justify-center gap-x-4 sm:gap-x-6 gap-y-1.5 text-[13px] sm:text-sm font-medium text-slate-300">
+                {["Big-Firm Experience", "No Hourly Billing", "Month-to-Month"].map((item) => (
+                  <span key={item} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-blue-400 flex-shrink-0" />
+                    {item}
+                  </span>
+                ))}
+              </div>
             </div>
 
             {/* Video Embed */}
-            <div className="w-full max-w-3xl mx-auto pt-1 sm:pt-2" ref={videoContainerRef}>
-              <p className="text-blue-300 text-[11px] sm:text-xs font-bold uppercase tracking-[0.15em] mb-2">
-                Watch: How Legal Halp Works (4 min)
-              </p>
+            <div className="w-full max-w-3xl mx-auto pt-4 sm:pt-6" ref={videoContainerRef}>
               <div className="relative aspect-video bg-slate-950 rounded-2xl shadow-2xl shadow-black/40 border-2 border-white/15 overflow-hidden">
                 <video
                   ref={videoRef}

@@ -22,11 +22,6 @@ const PAGE_META: Record<string, PageMeta> = {
     description:
       "Your in-house legal function, outsourced. Deals, governance, contracting and entity management from one senior attorney. Plans from $2,000/mo, month to month.",
   },
-  "/representative-matters": {
-    title: "Experience | Legal Halp",
-    description:
-      "Corporate and transactional experience: M&A and exits, outside general counsel, entity structuring, commercial real estate, governance and IP.",
-  },
   "/services": {
     title: "One-Time Projects, Fixed Fees | Legal Halp",
     description:

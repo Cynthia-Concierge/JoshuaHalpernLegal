@@ -85,10 +85,10 @@ const Home: React.FC = () => {
                   Book a Consultation
                 </Link>
                 <Link
-                  to="/representative-matters"
+                  to="/about"
                   className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-sm text-white font-bold py-4 px-8 rounded-xl border border-white/20 hover:border-white/30 transform hover:-translate-y-0.5 transition-all duration-200 text-lg"
                 >
-                  See My Experience
+                  More About Josh
                 </Link>
               </div>
 

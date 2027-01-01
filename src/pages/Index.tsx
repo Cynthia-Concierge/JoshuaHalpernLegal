@@ -148,10 +148,6 @@ const Index = () => {
     setMeta("name", "twitter:title", ogTitle);
     setMeta("name", "twitter:description", ogDesc);
     setMeta("name", "twitter:image", ogImage);
-
-    return () => {
-      document.title = "Legal Halp";
-    };
   }, []);
 
   const coverage = [

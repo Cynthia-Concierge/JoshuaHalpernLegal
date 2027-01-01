@@ -7,6 +7,7 @@
     { "source": "/product-page/advanced-llc-formation-package", "destination": "/services/llc-formation", "permanent": true },
     { "source": "/product-page/website-compliance-package", "destination": "/services/website-compliance", "permanent": true },
     { "source": "/product-page/:slug", "destination": "/services", "permanent": true },
+    { "source": "/representative-matters", "destination": "/about", "permanent": false },
     { "source": "/faqs", "destination": "/faq", "permanent": true },
     { "source": "/refund-polic", "destination": "/payment-policy", "permanent": true },
     { "source": "/refund-policy", "destination": "/payment-policy", "permanent": true }

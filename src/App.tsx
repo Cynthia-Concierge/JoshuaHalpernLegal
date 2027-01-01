@@ -17,7 +17,6 @@ const Services = lazy(() => import("./pages/Services"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Contact = lazy(() => import("./pages/Contact"));
 const LawyerOnCall = lazy(() => import("./pages/LawyerOnCall"));
-const RepresentativeMatters = lazy(() => import("./pages/RepresentativeMatters"));
 const Formation = lazy(() => import("./pages/Formation"));
 const FormationIntake = lazy(() => import("./pages/FormationIntake"));
 const FormationThankYou = lazy(() => import("./pages/FormationThankYou"));
@@ -114,7 +113,7 @@ const Layout = () => {
             <Route path="/refund-polic" element={<Navigate to="/payment-policy" replace />} />
             <Route path="/refund-policy" element={<Navigate to="/payment-policy" replace />} />
 
-            <Route path="/representative-matters" element={<RepresentativeMatters />} />
+            <Route path="/representative-matters" element={<Navigate to="/about" replace />} />
             <Route path="/formation" element={<Formation />} />
             <Route path="/formation/intake" element={<FormationIntake />} />
             <Route path="/formation/thank-you" element={<FormationThankYou />} />

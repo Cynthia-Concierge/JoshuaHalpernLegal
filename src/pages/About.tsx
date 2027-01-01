@@ -38,22 +38,22 @@ const STORY = [
   },
 ];
 
-const MATTERS = [
+const EXPERIENCE = [
   {
-    title: "Replaced the in-house general counsel function",
-    client: "Contact center group with about 5,000 employees and $35M in revenue",
+    title: "Outside General Counsel",
+    text: "Ongoing counsel for operating companies and multi-entity groups, including replacing an in-house role.",
   },
   {
-    title: "General counsel across 28 operating and holding entities",
-    client: "Media, publishing, and consumer products group",
+    title: "Mergers, Acquisitions & Exits",
+    text: "Business purchases and sales, equity deals, and partner buyouts, from letter of intent through closing.",
   },
   {
-    title: "Membership interest purchase, letter of intent through closing",
-    client: "Multi-property real estate holding company",
+    title: "Entity Structuring & Governance",
+    text: "Holding companies, restructurings, operating agreements, and ownership changes.",
   },
   {
-    title: "Cross-border option exercise and closing",
-    client: "EU subsidiary of a U.S. energy technology company",
+    title: "Commercial Real Estate",
+    text: "Holding structures, leases, and portfolio reviews for investors and operators.",
   },
 ];
 
@@ -144,12 +144,21 @@ const About: React.FC<{ funnel?: boolean }> = ({ funnel = false }) => {
               >
                 Book a Consultation
               </Link>
-              <Link
-                to={funnel ? "/lawyeroncall" : "/representative-matters"}
-                className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
-              >
-                {funnel ? "Back to the Offer" : "See My Experience"}
-              </Link>
+              {funnel ? (
+                <Link
+                  to="/lawyeroncall"
+                  className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
+                >
+                  Back to the Offer
+                </Link>
+              ) : (
+                <a
+                  href="#experience"
+                  className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
+                >
+                  See My Experience
+                </a>
+              )}
             </div>
           </div>
           <img
@@ -196,28 +205,19 @@ const About: React.FC<{ funnel?: boolean }> = ({ funnel = false }) => {
       </div>
     </section>
 
-    {/* Work */}
-    <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
+    {/* Experience */}
+    <section id="experience" className="scroll-mt-16 py-16 md:py-24 bg-slate-50 border-t border-slate-200">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-3 gap-8 lg:gap-16">
           <div>
-            <h2 className={H2}>Work I've handled</h2>
-            <p className="mt-4">A few examples, with client names withheld.</p>
-            {!funnel && (
-              <Link
-                to="/representative-matters"
-                className="inline-flex items-center gap-2 py-3 mt-2 font-bold text-blue-600 hover:text-blue-700"
-              >
-                See the types of work I handle
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            )}
+            <h2 className={H2}>My experience</h2>
+            <p className="mt-4">The work I handle most for business owners and investors.</p>
           </div>
           <div className="lg:col-span-2 border-t border-slate-300">
-            {MATTERS.map((m) => (
-              <div key={m.title} className="py-5 border-b border-slate-300">
-                <p className="font-bold text-slate-900 leading-snug">{m.title}</p>
-                <p className="text-base mt-1 leading-snug">{m.client}</p>
+            {EXPERIENCE.map((area) => (
+              <div key={area.title} className="py-5 border-b border-slate-300">
+                <h3 className="font-bold text-slate-900 leading-snug">{area.title}</h3>
+                <p className="text-base mt-1 leading-snug">{area.text}</p>
               </div>
             ))}
           </div>

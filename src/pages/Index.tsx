@@ -80,12 +80,30 @@ const Index = () => {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Book buttons on /lawyeroncall/about land here with the form already open.
+  // Links on /lawyeroncall/about land here on a chosen section, or with the form open.
   useEffect(() => {
-    if (!(location.state as { book?: boolean } | null)?.book) return;
-    trackEvent("cta_clicked", { page: "/lawyeroncall/about" });
-    setIsModalOpen(true);
-    // Clear the flag so a refresh doesn't reopen the form.
+    const state = location.state as { book?: boolean; section?: string } | null;
+    if (!state?.book && !state?.section) return;
+    if (state.book) {
+      trackEvent("cta_clicked", { page: "/lawyeroncall/about" });
+      setIsModalOpen(true);
+    }
+    if (state.section) {
+      const section = state.section;
+      try {
+        sessionStorage.removeItem("lh_funnel_about");
+      } catch {
+        // storage unavailable
+      }
+      window.setTimeout(() => {
+        const el = document.getElementById(section);
+        window.scrollTo({
+          top: el ? el.getBoundingClientRect().top + window.scrollY - 64 : 0,
+          behavior: "instant" as ScrollBehavior,
+        });
+      }, 100);
+    }
+    // Clear the request so a refresh doesn't repeat it.
     navigate(location.pathname + location.search, { replace: true, state: null });
   }, [location, navigate]);
 

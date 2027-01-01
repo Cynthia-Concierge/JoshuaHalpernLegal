@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Scale } from "lucide-react";
+import { ArrowRight, Scale } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
 
 const STATS = [
@@ -76,7 +76,7 @@ const H2 = "text-3xl md:text-[2.75rem] font-extrabold text-slate-900 tracking-ti
 const CRED_LABEL = "text-base font-bold text-blue-600 mb-2";
 
 // `funnel` renders the /lawyeroncall/about copy for ad visitors: no links to the main
-// site, a way back to the offer, and Book buttons that open the funnel's own form.
+// site, the same menu as /lawyeroncall, and Book buttons that open the funnel's own form.
 const About: React.FC<{ funnel?: boolean }> = ({ funnel = false }) => {
   const bookTo = funnel ? "/lawyeroncall" : "/contact";
   const bookState = funnel ? { book: true } : undefined;
@@ -95,25 +95,42 @@ const About: React.FC<{ funnel?: boolean }> = ({ funnel = false }) => {
     {funnel && (
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
         <div className="container mx-auto px-4 lg:px-8 flex items-center justify-between h-16">
-          <Link to="/lawyeroncall">
-            <img src="/logo.png" alt="Legal Halp" className="h-8 md:h-10" />
+          <Link to="/lawyeroncall" state={{ section: "top" }} className="flex items-center">
+            <img src="/logo.png" alt="Legal Halp" className="h-10" />
           </Link>
-          <div className="flex items-center gap-6">
+          {/* Same menu as /lawyeroncall; keep the two in sync */}
+          <nav className="hidden md:flex items-center gap-8">
             <Link
-              to="/lawyeroncall"
-              className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors whitespace-nowrap"
+              to="/lawyeroncall/about"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              aria-current="page"
+              className="text-sm font-medium text-blue-600"
             >
-              <ArrowLeft className="w-4 h-4" />
-              Back to the Offer
+              About Josh
             </Link>
-            <Link
-              to={bookTo}
-              state={bookState}
-              className="hidden md:inline-flex items-center bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2 rounded-lg transition-colors text-sm whitespace-nowrap"
-            >
-              Book a Consultation
-            </Link>
-          </div>
+            {[
+              { id: "coverage", label: "What's Covered" },
+              { id: "retainer", label: "Pricing" },
+              { id: "how-it-works", label: "How It Works" },
+              { id: "faq", label: "FAQ" },
+            ].map((link) => (
+              <Link
+                key={link.id}
+                to="/lawyeroncall"
+                state={{ section: link.id }}
+                className="text-sm font-medium text-slate-700 hover:text-blue-600 transition-colors"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <Link
+            to={bookTo}
+            state={bookState}
+            className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-semibold px-5 py-2 rounded-lg shadow-sm hover:-translate-y-0.5 transition-all text-sm whitespace-nowrap"
+          >
+            Book a Consultation
+          </Link>
         </div>
       </header>
     )}
@@ -147,9 +164,10 @@ const About: React.FC<{ funnel?: boolean }> = ({ funnel = false }) => {
               {funnel ? (
                 <Link
                   to="/lawyeroncall"
+                  state={{ section: "retainer" }}
                   className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
                 >
-                  Back to the Offer
+                  See Plans & Pricing
                 </Link>
               ) : (
                 <a

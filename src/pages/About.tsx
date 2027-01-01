@@ -315,22 +315,24 @@ const About: React.FC<{ funnel?: boolean }> = ({ funnel = false }) => {
           We'll talk through what you do, what you need covered, and whether
           we're a good fit.
         </p>
-        <Link
-          to={bookTo}
-                state={bookState}
-          className={`inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl transition-colors ${funnel ? "w-full sm:w-auto" : ""}`}
-        >
-          Book a Consultation
-        </Link>
-        {funnel && (
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
-            to="/lawyeroncall"
-            className="mt-4 sm:mt-0 sm:ml-4 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
+            to={bookTo}
+            state={bookState}
+            className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl transition-colors"
           >
-            <ArrowLeft className="w-5 h-5" />
-            Back to the Offer
+            Book a Consultation
           </Link>
-        )}
+          {funnel && (
+            <Link
+              to="/lawyeroncall"
+              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              Back to the Offer
+            </Link>
+          )}
+        </div>
       </div>
     </section>
 

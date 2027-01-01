@@ -190,7 +190,7 @@ const Home: React.FC = () => {
             </div>
 
             {/* What's covered */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 mb-12">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
               {[
                 { icon: PenTool, text: "Contract drafting and review" },
                 { icon: Handshake, text: "Deals and transactions" },
@@ -222,41 +222,6 @@ const Home: React.FC = () => {
                   <CheckCircle2 className="relative ml-auto w-4 h-4 text-blue-500 flex-shrink-0 opacity-0 -translate-x-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-x-0" />
                 </div>
               ))}
-            </div>
-
-            {/* Monthly plan teaser (full plans live on /outside-general-counsel) */}
-            <div className="text-center mb-10">
-              <p className="text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">
-                Monthly Plans
-              </p>
-              <p className="text-3xl md:text-4xl font-extrabold text-slate-900">
-                Three Levels of Support
-              </p>
-              <p className="text-slate-600 text-base md:text-lg mt-4 max-w-xl mx-auto">
-                From essential counsel to a fully embedded general counsel.
-                Your fee is set on the call, scoped to your company.
-              </p>
-            </div>
-
-            <div className="text-center">
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl shadow-lg shadow-blue-500/25 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 text-lg"
-                >
-                  Book a Consultation
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-                <Link
-                  to="/outside-general-counsel"
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold py-4 px-10 rounded-xl border border-slate-300 hover:border-slate-400 transform hover:-translate-y-0.5 transition-all duration-200 text-lg"
-                >
-                  See Monthly Plans
-                </Link>
-              </div>
-              <p className="text-slate-500 text-sm mt-4">
-                Month-to-month. No long-term contracts. Cancel with 30 days notice.
-              </p>
             </div>
           </div>
         </div>
@@ -348,6 +313,72 @@ const Home: React.FC = () => {
                   </ul>
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================= */}
+      {/* Monthly plans (full details on /outside-general-counsel) */}
+      {/* ============================================= */}
+      <section id="plans" className="py-20 md:py-28 bg-slate-50 border-b border-slate-200">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-block py-1.5 px-4 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-widest mb-4">
+                Monthly Plans
+              </span>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Three Levels of Support
+              </h2>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5 mb-10 md:items-stretch">
+              {[
+                { name: "Essential Counsel", price: "$2,000", text: "For owners who need a lawyer to run things by. Legal questions and contract review.", popular: false },
+                { name: "Ongoing Counsel", price: "$3,500", text: "For businesses with legal work every month. Adds contract drafting, employment documents, and governance.", popular: true },
+                { name: "General Counsel", price: "From $5,000", text: "For multi-entity companies and owners doing deals. Adds transactions, scoped up front.", popular: false },
+              ].map((plan) => (
+                <div
+                  key={plan.name}
+                  className={`relative rounded-2xl p-6 md:p-7 bg-white transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10 ${
+                    plan.popular ? "border-2 border-blue-500 shadow-xl" : "border border-slate-200 hover:border-blue-300"
+                  }`}
+                >
+                  {plan.popular && (
+                    <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-500 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow whitespace-nowrap">
+                      Most Popular
+                    </span>
+                  )}
+                  <h3 className="text-lg font-bold text-slate-900">{plan.name}</h3>
+                  <p className="mt-2 text-3xl font-extrabold tracking-tight text-blue-600">
+                    {plan.price}
+                    <span className="text-base font-semibold text-slate-500">/mo</span>
+                  </p>
+                  <p className="mt-3 text-slate-600 leading-relaxed">{plan.text}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="text-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Link
+                  to="/contact"
+                  className="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl shadow-lg shadow-blue-500/25 transform hover:-translate-y-0.5 active:scale-95 transition-all duration-200 text-lg"
+                >
+                  Book a Consultation
+                  <ArrowRight className="w-5 h-5" />
+                </Link>
+                <Link
+                  to="/outside-general-counsel"
+                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold py-4 px-10 rounded-xl border border-slate-300 hover:border-slate-400 transform hover:-translate-y-0.5 transition-all duration-200 text-lg"
+                >
+                  Compare Plan Details
+                </Link>
+              </div>
+              <p className="text-slate-500 text-sm mt-4">
+                Month-to-month. No long-term contracts. Cancel with 30 days notice.
+              </p>
             </div>
           </div>
         </div>

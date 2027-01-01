@@ -255,9 +255,9 @@ const Index = () => {
 
             <div className="hidden md:flex items-center gap-8">
               {[
-                { id: "retainer", label: "Pricing" },
                 { id: "about", label: "About Josh" },
                 { id: "coverage", label: "What's Covered" },
+                { id: "retainer", label: "Pricing" },
                 { id: "how-it-works", label: "How It Works" },
                 { id: "faq", label: "FAQ" },
               ].map((link) => (
@@ -345,7 +345,7 @@ const Index = () => {
             <div className="flex flex-col items-center gap-3">
               <PrimaryButton />
               <p className="text-slate-400 text-sm">
-                Monthly plans from $2,500. 15-minute call.
+                15-minute call. For established businesses.
               </p>
             </div>
 
@@ -405,84 +405,7 @@ const Index = () => {
           </div>
         </div>
 
-        <HeroFade to="slate" />
-      </section>
-
-      {/* ── Retainer ── */}
-      <section id="retainer" className="pt-12 pb-20 md:pt-14 md:pb-28 bg-slate-50 relative overflow-hidden">
-        <div className="container mx-auto px-4 lg:px-8 relative z-10">
-          <div className="max-w-5xl mx-auto">
-            <div className="text-center mb-12">
-              <span className="inline-block py-1.5 px-4 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-widest mb-4">
-                Outside General Counsel
-              </span>
-              <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-                Your General Counsel,
-                <br />
-                <span className="text-blue-600">On One Fixed Monthly Fee.</span>
-              </h2>
-              <p className="text-lg md:text-xl text-slate-600 mt-6 max-w-2xl mx-auto">
-                One senior attorney who knows your entities, your contracts, and
-                your deals. No timers. No surprise invoices.
-              </p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-5 mb-10 md:pt-4 md:items-stretch">
-              {[
-                { name: "Essential Counsel", price: "$2,500", bestFor: "For owners who need a lawyer to run things by.", included: ["Email access for legal questions", "Review of standard contracts you receive", "Practical, plain-English guidance", "Replies within 2 business days"], excluded: ["Drafting new agreements", "Deals and transactions"], popular: false },
-                { name: "Ongoing Counsel", price: "$3,500", bestFor: "For businesses with legal work every month.", included: ["Everything in Essential", "Contract drafting and negotiation", "Employment documents and policies", "Entity and governance upkeep", "Replies within 1 business day, calls for urgent matters"], excluded: ["Deals, acquisitions, and restructurings"], popular: true },
-                { name: "General Counsel", price: "From $5,000", bestFor: "For multi-entity companies and owners doing deals.", included: ["Everything in Ongoing", "Deals and transactions, scoped up front", "Investor and partner matters", "Multi-entity oversight", "Coordination with your CPA, lenders, and brokers", "Coordination with outside litigation, arbitration, and mediation counsel", "Deal deadlines prioritized"], excluded: [] as string[], popular: false },
-              ].map((tier, i) => (
-                <div
-                  key={i}
-                  className={`group relative flex flex-col rounded-2xl p-6 md:p-7 text-left cursor-default transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10 ${
-                    tier.popular
-                      ? "bg-white border-2 border-blue-500 shadow-xl md:-translate-y-2 md:hover:-translate-y-4"
-                      : "bg-white border border-slate-200 hover:border-blue-300"
-                  }`}
-                >
-                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden">
-                    <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-blue-100/70 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
-                    <span className="absolute left-0 top-0 w-full h-0.5 bg-blue-500 scale-x-0 origin-center transition-transform duration-300 ease-out group-hover:scale-x-100" />
-                  </span>
-                  {tier.popular && (
-                    <span className="absolute z-10 -top-3 left-1/2 -translate-x-1/2 bg-blue-500 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow whitespace-nowrap">
-                      Most Popular
-                    </span>
-                  )}
-                  <h3 className="relative text-lg font-bold text-slate-900">{tier.name}</h3>
-                  <p className="relative mt-2 text-3xl font-extrabold tracking-tight text-blue-600">{tier.price}<span className="text-base font-semibold text-slate-500">/mo</span></p>
-                  <p className="relative mt-2 text-sm text-slate-600 leading-relaxed">{tier.bestFor}</p>
-                  <ul className="relative mt-5 pt-5 border-t border-slate-200 space-y-2.5 text-sm">
-                    {tier.included.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-slate-800">
-                        <CheckCircle2 className="w-4 h-4 mt-0.5 text-blue-600 flex-shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                    {tier.excluded.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5 text-slate-400">
-                        <XCircle className="w-4 h-4 mt-0.5 text-slate-300 flex-shrink-0" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-center text-slate-600 text-base md:text-lg mb-8">
-              About $30K a year, compared with $250K or more for an in-house hire.
-            </p>
-
-            <div className="text-center">
-              <PrimaryButton className="px-10" />
-              <p className="text-slate-500 text-sm mt-4">
-                Month-to-month. No long-term contracts. Cancel with 30 days notice.
-              </p>
-            </div>
-          </div>
-        </div>
+        <HeroFade to="white" />
       </section>
 
       {/* ── The Gap ── */}
@@ -522,7 +445,7 @@ const Index = () => {
                 },
                 {
                   label: "Legal Halp",
-                  price: "From $2,500/mo",
+                  price: "From $2,000/mo",
                   highlight: true,
                   points: [
                     { good: true, text: "Same lawyer every time, already up to speed" },
@@ -605,6 +528,83 @@ const Index = () => {
                   </div>
                 );
               })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Retainer ── */}
+      <section id="retainer" className="py-20 md:py-28 bg-slate-50 border-t border-slate-200 relative overflow-hidden">
+        <div className="container mx-auto px-4 lg:px-8 relative z-10">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <span className="inline-block py-1.5 px-4 rounded-full bg-blue-50 text-blue-600 text-xs font-bold uppercase tracking-widest mb-4">
+                Outside General Counsel
+              </span>
+              <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                Your General Counsel,
+                <br />
+                <span className="text-blue-600">On One Fixed Monthly Fee.</span>
+              </h2>
+              <p className="text-lg md:text-xl text-slate-600 mt-6 max-w-2xl mx-auto">
+                One senior attorney who knows your entities, your contracts, and
+                your deals. No timers. No surprise invoices.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-3 gap-5 mb-10 md:pt-4 md:items-stretch">
+              {[
+                { name: "Essential Counsel", price: "$2,000", bestFor: "For owners who need a lawyer to run things by.", included: ["Email access for legal questions", "Review of standard contracts you receive", "Practical, plain-English guidance", "Replies within 2 business days"], excluded: ["Drafting new agreements", "Deals and transactions"], popular: false },
+                { name: "Ongoing Counsel", price: "$3,500", bestFor: "For businesses with legal work every month.", included: ["Everything in Essential", "Contract drafting and negotiation", "Employment documents and policies", "Entity and governance upkeep", "Replies within 1 business day, calls for urgent matters"], excluded: ["Deals, acquisitions, and restructurings"], popular: true },
+                { name: "General Counsel", price: "From $5,000", bestFor: "For multi-entity companies and owners doing deals.", included: ["Everything in Ongoing", "Deals and transactions, scoped up front", "Investor and partner matters", "Multi-entity oversight", "Coordination with your CPA, lenders, and brokers", "Coordination with outside litigation, arbitration, and mediation counsel", "Deal deadlines prioritized"], excluded: [] as string[], popular: false },
+              ].map((tier, i) => (
+                <div
+                  key={i}
+                  className={`group relative flex flex-col rounded-2xl p-6 md:p-7 text-left cursor-default transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-900/10 ${
+                    tier.popular
+                      ? "bg-white border-2 border-blue-500 shadow-xl md:-translate-y-2 md:hover:-translate-y-4"
+                      : "bg-white border border-slate-200 hover:border-blue-300"
+                  }`}
+                >
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden">
+                    <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-blue-100/70 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
+                    <span className="absolute left-0 top-0 w-full h-0.5 bg-blue-500 scale-x-0 origin-center transition-transform duration-300 ease-out group-hover:scale-x-100" />
+                  </span>
+                  {tier.popular && (
+                    <span className="absolute z-10 -top-3 left-1/2 -translate-x-1/2 bg-blue-500 text-white text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow whitespace-nowrap">
+                      Most Popular
+                    </span>
+                  )}
+                  <h3 className="relative text-lg font-bold text-slate-900">{tier.name}</h3>
+                  <p className="relative mt-2 text-3xl font-extrabold tracking-tight text-blue-600">{tier.price}<span className="text-base font-semibold text-slate-500">/mo</span></p>
+                  <p className="relative mt-2 text-sm text-slate-600 leading-relaxed">{tier.bestFor}</p>
+                  <ul className="relative mt-5 pt-5 border-t border-slate-200 space-y-2.5 text-sm">
+                    {tier.included.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-slate-800">
+                        <CheckCircle2 className="w-4 h-4 mt-0.5 text-blue-600 flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                    {tier.excluded.map((item) => (
+                      <li key={item} className="flex items-start gap-2.5 text-slate-400">
+                        <XCircle className="w-4 h-4 mt-0.5 text-slate-300 flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-center text-slate-600 text-base md:text-lg mb-8">
+              From $24K a year, compared with $250K or more for an in-house hire.
+            </p>
+
+            <div className="text-center">
+              <PrimaryButton className="px-10" />
+              <p className="text-slate-500 text-sm mt-4">
+                Month-to-month. No long-term contracts. Cancel with 30 days notice.
+              </p>
             </div>
           </div>
         </div>

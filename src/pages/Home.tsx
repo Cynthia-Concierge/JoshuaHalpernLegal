@@ -229,14 +229,12 @@ const Home: React.FC = () => {
               <p className="text-blue-600 text-xs font-bold uppercase tracking-widest mb-3">
                 Monthly Plans
               </p>
-              <p className="text-4xl md:text-5xl font-extrabold text-slate-900">
-                From $2,500
-                <span className="text-xl md:text-2xl text-slate-500 font-semibold">/mo</span>
+              <p className="text-3xl md:text-4xl font-extrabold text-slate-900">
+                Three Levels of Support
               </p>
               <p className="text-slate-600 text-base md:text-lg mt-4 max-w-xl mx-auto">
-                Three levels of support, from essential counsel to a fully
-                embedded general counsel. Your fee is set on the call, scoped
-                to your company.
+                From essential counsel to a fully embedded general counsel.
+                Your fee is set on the call, scoped to your company.
               </p>
             </div>
 
@@ -303,7 +301,7 @@ const Home: React.FC = () => {
                 },
                 {
                   label: "Legal Halp",
-                  price: "From $2,500/mo",
+                  price: "From $2,000/mo",
                   highlight: true,
                   points: [
                     { good: true, text: "Same lawyer every time, already up to speed" },

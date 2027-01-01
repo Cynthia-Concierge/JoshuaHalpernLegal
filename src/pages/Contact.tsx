@@ -117,6 +117,11 @@ const Contact: React.FC = () => {
                   criminal, family, or personal injury cases. Please do not book
                   a call for these matters.
                 </p>
+                <p className="text-sm text-slate-700 leading-relaxed mt-2">
+                  Monthly outside general counsel plans start at{" "}
+                  <strong>$2,000</strong>. One-time projects are quoted
+                  separately as a fixed fee.
+                </p>
               </div>
             </div>
             <div

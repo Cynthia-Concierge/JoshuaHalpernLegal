@@ -196,7 +196,7 @@ const ThankYou = () => {
               Lawyer On Call is built for established businesses generating $250K+ in annual revenue.
             </p>
             <p className="text-sm leading-relaxed text-slate-600">
-              Our flat-fee outside general counsel plans start at <span className="font-semibold text-slate-900">$2,500/month</span>, which typically isn&apos;t cost-effective for businesses under $250K in annual revenue. Because of that, we don&apos;t schedule intro consultations at this stage.
+              Our flat-fee outside general counsel plans start at <span className="font-semibold text-slate-900">$2,000/month</span>, which typically isn&apos;t cost-effective for businesses under $250K in annual revenue. Because of that, we don&apos;t schedule intro consultations at this stage.
             </p>
             <p className="text-sm leading-relaxed text-slate-600">
               We&apos;d love to work with you as your business grows. If you selected the wrong revenue range by mistake, you can head back and resubmit the form.
@@ -234,7 +234,7 @@ const ThankYou = () => {
                 {calendar === "selected" ? "Finish scheduling in the calendar to reserve your time." : "Select a date and time, then confirm your appointment."}
                 {zone && <span className="block text-xs mt-1">Your device time zone is {zone}. Check the calendar time zone before booking.</span>}
               </p>
-              <p className="mt-3 text-sm text-slate-700">Business and transactional counsel · Monthly plans from <strong>$2,500</strong></p>
+              <p className="mt-3 text-sm text-slate-700">Business and transactional counsel · Monthly plans from <strong>$2,000</strong></p>
               <p className="text-xs text-slate-500">We do not handle litigation, court appearances, criminal, family, divorce, personal injury or immigration matters.</p>
               <div className="my-3" role="status">
                 {calendar === "slow" && <p className="text-sm text-slate-700">Calendar taking too long? Continue in a new tab.</p>}

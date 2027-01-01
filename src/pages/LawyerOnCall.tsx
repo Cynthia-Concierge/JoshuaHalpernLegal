@@ -104,7 +104,7 @@ const faqs = [
 const pricingTiers = [
   {
     name: "Essential Counsel",
-    price: "$2,500/mo",
+    price: "$2,000/mo",
     description: "For owners who need a lawyer to run things by.",
     features: [
       "Email access for legal questions",

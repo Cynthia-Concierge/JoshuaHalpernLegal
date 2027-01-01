@@ -1,7 +1,7 @@
 import type { TextPreference } from "@/components/ui/inquiry-texts";
 import { useState, useRef, useEffect } from "react";
 import HeroFade from "@/components/HeroFade";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import SiteFooter from "@/components/SiteFooter";
 import VideoCarousel from "@/components/VideoCarousel";
 import TestimonialCarousel from "@/components/TestimonialCarousel";
@@ -52,11 +52,42 @@ const Index = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const miniVideoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const openModal = () => {
     trackEvent("cta_clicked", { page: "/lawyeroncall" });
     setIsModalOpen(true);
   };
+
+  // Coming back from /lawyeroncall/about (link or browser Back): return to the
+  // bio section the visitor left from instead of the top of the page.
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      try {
+        if (!sessionStorage.getItem("lh_funnel_about")) return;
+        sessionStorage.removeItem("lh_funnel_about");
+      } catch {
+        return;
+      }
+      const el = document.getElementById("about");
+      if (el) {
+        window.scrollTo({
+          top: el.getBoundingClientRect().top + window.scrollY - 64,
+          behavior: "instant" as ScrollBehavior,
+        });
+      }
+    }, 100);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // Book buttons on /lawyeroncall/about land here with the form already open.
+  useEffect(() => {
+    if (!(location.state as { book?: boolean } | null)?.book) return;
+    trackEvent("cta_clicked", { page: "/lawyeroncall/about" });
+    setIsModalOpen(true);
+    // Clear the flag so a refresh doesn't reopen the form.
+    navigate(location.pathname + location.search, { replace: true, state: null });
+  }, [location, navigate]);
 
   // Mini player: show when main video is playing and scrolled out of view
   useEffect(() => {

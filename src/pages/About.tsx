@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Scale } from "lucide-react";
+import { ArrowLeft, ArrowRight, Scale } from "lucide-react";
 import SiteFooter from "@/components/SiteFooter";
 
 const STATS = [
@@ -75,8 +75,49 @@ const WORKING_WITH_ME = [
 const H2 = "text-3xl md:text-[2.75rem] font-extrabold text-slate-900 tracking-tight leading-tight";
 const CRED_LABEL = "text-base font-bold text-blue-600 mb-2";
 
-const About: React.FC = () => (
-  <div className="min-h-screen bg-white text-slate-600 text-lg leading-relaxed">
+// `funnel` renders the /lawyeroncall/about copy for ad visitors: no links to the main
+// site, a way back to the offer, and Book buttons that open the funnel's own form.
+const About: React.FC<{ funnel?: boolean }> = ({ funnel = false }) => {
+  const bookTo = funnel ? "/lawyeroncall" : "/contact";
+  const bookState = funnel ? { book: true } : undefined;
+
+  useEffect(() => {
+    if (!funnel) return;
+    try {
+      sessionStorage.setItem("lh_funnel_about", "1");
+    } catch {
+      // storage unavailable: the funnel page just opens at the top
+    }
+  }, [funnel]);
+
+  return (
+  <div className={`min-h-screen bg-white text-slate-600 text-lg leading-relaxed ${funnel ? "pb-20 md:pb-0" : ""}`}>
+    {funnel && (
+      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+        <div className="container mx-auto px-4 lg:px-8 flex items-center justify-between h-16">
+          <Link to="/lawyeroncall">
+            <img src="/logo.png" alt="Legal Halp" className="h-8 md:h-10" />
+          </Link>
+          <div className="flex items-center gap-6">
+            <Link
+              to="/lawyeroncall"
+              className="inline-flex items-center gap-1.5 py-2 text-sm font-semibold text-slate-700 hover:text-blue-600 transition-colors whitespace-nowrap"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to the Offer
+            </Link>
+            <Link
+              to={bookTo}
+              state={bookState}
+              className="hidden md:inline-flex items-center bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-2 rounded-lg transition-colors text-sm whitespace-nowrap"
+            >
+              Book a Consultation
+            </Link>
+          </div>
+        </div>
+      </header>
+    )}
+
     {/* Hero */}
     <section className="bg-slate-900 py-14 lg:py-24">
       <div className="container mx-auto px-4 lg:px-8">
@@ -97,16 +138,17 @@ const About: React.FC = () => (
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link
-                to="/contact"
+                to={bookTo}
+                state={bookState}
                 className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-8 rounded-xl transition-colors"
               >
                 Book a Consultation
               </Link>
               <Link
-                to="/representative-matters"
+                to={funnel ? "/lawyeroncall" : "/representative-matters"}
                 className="inline-flex items-center justify-center bg-white/10 hover:bg-white/15 text-white font-bold py-4 px-8 rounded-xl border border-white/20 transition-colors"
               >
-                See My Experience
+                {funnel ? "Back to the Offer" : "See My Experience"}
               </Link>
             </div>
           </div>
@@ -148,7 +190,7 @@ const About: React.FC = () => (
           ))}
           <p className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
             A lawyer on your team,{" "}
-            <span className="italic text-blue-600">without the full-time salary.</span>
+            <span className="italic text-blue-600">{funnel ? "not on your payroll." : "without the full-time salary."}</span>
           </p>
         </div>
       </div>
@@ -161,13 +203,15 @@ const About: React.FC = () => (
           <div>
             <h2 className={H2}>Work I've handled</h2>
             <p className="mt-4">A few examples, with client names withheld.</p>
-            <Link
-              to="/representative-matters"
-              className="inline-flex items-center gap-2 py-3 mt-2 font-bold text-blue-600 hover:text-blue-700"
-            >
-              See the types of work I handle
-              <ArrowRight className="w-5 h-5" />
-            </Link>
+            {!funnel && (
+              <Link
+                to="/representative-matters"
+                className="inline-flex items-center gap-2 py-3 mt-2 font-bold text-blue-600 hover:text-blue-700"
+              >
+                See the types of work I handle
+                <ArrowRight className="w-5 h-5" />
+              </Link>
+            )}
           </div>
           <div className="lg:col-span-2 border-t border-slate-300">
             {MATTERS.map((m) => (
@@ -272,7 +316,8 @@ const About: React.FC = () => (
           we're a good fit.
         </p>
         <Link
-          to="/contact"
+          to={bookTo}
+                state={bookState}
           className="inline-flex items-center justify-center bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 px-10 rounded-xl transition-colors"
         >
           Book a Consultation
@@ -281,7 +326,21 @@ const About: React.FC = () => (
     </section>
 
     <SiteFooter tagline={<>Outside General Counsel &bull; Deals &amp; Transactions &bull; Governance &bull; Contracts &bull; Real Estate &bull; Estate Planning</>} />
+
+    {funnel && (
+      <div className="fixed bottom-0 left-0 right-0 z-50 md:hidden p-4 bg-white/95 backdrop-blur-sm border-t border-slate-200">
+        <Link
+          to={bookTo}
+          state={bookState}
+          className="flex items-center justify-center gap-2 w-full bg-blue-500 hover:bg-blue-400 text-white font-bold py-4 px-6 rounded-xl transition-colors"
+        >
+          Book a Consultation
+          <ArrowRight className="w-5 h-5" />
+        </Link>
+      </div>
+    )}
   </div>
-);
+  );
+};
 
 export default About;

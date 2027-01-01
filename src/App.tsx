@@ -60,6 +60,7 @@ const Layout = () => {
   const location = useLocation();
   const hideNavbar =
     location.pathname === "/lawyeroncall" ||
+    location.pathname === "/lawyeroncall/about" ||
     location.pathname === "/lawyeroncall/thank-you" ||
     location.pathname === "/thank-you" ||
     location.pathname === "/formation/intake" ||
@@ -87,6 +88,7 @@ const Layout = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/lawyeroncall" element={<Index />} />
+            <Route path="/lawyeroncall/about" element={<About funnel />} />
             <Route path="/lawyeroncall/thank-you" element={<ThankYou />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<Services />} />

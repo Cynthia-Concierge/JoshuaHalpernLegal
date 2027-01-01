@@ -109,6 +109,12 @@ const PAGE_META: Record<string, PageMeta> = {
     description: "Legal Halp's commitment to website accessibility and how to request assistance.",
   },
   "/thank-you": { title: "Thank You | Legal Halp", description: "", noindex: true },
+  // Funnel copy of /about, kept out of search so it doesn't compete with the real page.
+  "/lawyeroncall/about": {
+    title: "About Joshua Halpern, Esq. | Legal Halp",
+    description: "",
+    noindex: true,
+  },
   "/lawyeroncall/thank-you": {
     title: "Thank You | Legal Halp",
     description: "",

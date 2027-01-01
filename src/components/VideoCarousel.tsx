@@ -197,8 +197,8 @@ const VideoCard: React.FC<{ video: VideoItem }> = ({ video }) => {
   );
 };
 
-// Both pages link to /about. The homepage gets its own slogan; the /lawyeroncall ad page
-// keeps "not on your payroll" to match the ad.
+// The homepage links to /about. The /lawyeroncall ad page links to its own copy so visitors
+// stay in the funnel, and keeps the "not on your payroll" slogan to match the ad.
 const VideoCarousel: React.FC<{ isHomepage?: boolean }> = ({ isHomepage = false }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const credentialsScrollRef = useRef<HTMLDivElement>(null);
@@ -287,7 +287,7 @@ const VideoCarousel: React.FC<{ isHomepage?: boolean }> = ({ isHomepage = false 
               and a lawyer who knows your business.
             </p>
             <Link
-              to="/about"
+              to={isHomepage ? "/about" : "/lawyeroncall/about"}
               className="mt-7 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-7 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors"
             >
               More About Josh

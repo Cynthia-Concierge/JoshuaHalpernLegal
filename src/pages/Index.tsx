@@ -345,7 +345,7 @@ const Index = () => {
             <div className="flex flex-col items-center gap-3">
               <PrimaryButton />
               <p className="text-slate-400 text-sm">
-                15-minute call. For established businesses.
+                15-minute call. For businesses that need ongoing legal support.
               </p>
             </div>
 

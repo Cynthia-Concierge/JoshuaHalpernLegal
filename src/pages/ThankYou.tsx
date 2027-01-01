@@ -193,7 +193,7 @@ const ThankYou = () => {
 
           <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-8 mb-8 text-slate-700 space-y-4">
             <p className="font-semibold text-slate-900">
-              Lawyer On Call is built for established businesses generating $250K+ in annual revenue.
+              Lawyer On Call is built for businesses generating $250K+ in annual revenue.
             </p>
             <p className="text-sm leading-relaxed text-slate-600">
               Our flat-fee outside general counsel plans start at <span className="font-semibold text-slate-900">$2,000/month</span>, which typically isn&apos;t cost-effective for businesses under $250K in annual revenue. Because of that, we don&apos;t schedule intro consultations at this stage.

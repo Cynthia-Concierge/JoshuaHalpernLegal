@@ -197,8 +197,8 @@ const VideoCard: React.FC<{ video: VideoItem }> = ({ video }) => {
   );
 };
 
-// The homepage gets the About link and its own slogan. The /lawyeroncall ad page has no
-// About link (keeps visitors on booking) and keeps "not on your payroll" to match the ad.
+// Both pages link to /about. The homepage gets its own slogan; the /lawyeroncall ad page
+// keeps "not on your payroll" to match the ad.
 const VideoCarousel: React.FC<{ isHomepage?: boolean }> = ({ isHomepage = false }) => {
   const scrollRef = useRef<HTMLDivElement>(null);
   const credentialsScrollRef = useRef<HTMLDivElement>(null);
@@ -286,15 +286,13 @@ const VideoCarousel: React.FC<{ isHomepage?: boolean }> = ({ isHomepage = false 
               option for business owners: big-firm work, one fixed monthly fee,
               and a lawyer who knows your business.
             </p>
-            {isHomepage && (
-              <Link
-                to="/about"
-                className="mt-7 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-7 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors"
-              >
-                More About Josh
-                <ArrowRight className="w-5 h-5 text-blue-600" />
-              </Link>
-            )}
+            <Link
+              to="/about"
+              className="mt-7 inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 text-slate-900 font-bold py-3.5 px-7 rounded-xl border border-slate-300 hover:border-slate-400 transition-colors"
+            >
+              More About Josh
+              <ArrowRight className="w-5 h-5 text-blue-600" />
+            </Link>
             <div className="mt-10">
               <p className={`${isHomepage ? "text-2xl sm:text-3xl" : "text-3xl"} md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight`}>
                 A lawyer on your team,{" "}
